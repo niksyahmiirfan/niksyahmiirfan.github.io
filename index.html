@@ -14,8 +14,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&amp;family=JetBrains+Mono&amp;display=swap" rel="stylesheet">
 <style>
-:root{--tech:visible;--plain:hidden}
-.simple{--tech:hidden;--plain:visible}
+html,body{background:#0E3F34}
 body{margin:0}
 html{-webkit-text-size-adjust:100%}
 a{color:#0E3F34;text-underline-offset:4px;text-decoration-thickness:1px}a:hover{color:#1B6A57}
@@ -23,45 +22,102 @@ button{font:inherit;font-weight:600;cursor:pointer}
 button:focus-visible,a:focus-visible{outline:3px solid #1B6A57;outline-offset:3px}
 [style*="#0E3F34; color: #FFFFFF"] :is(a,button):focus-visible{outline-color:#FFFFFF}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+.i{width:24px;height:24px;flex:none;display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .menu{position:relative}
-.menu summary{display:flex;align-items:center;gap:12px;min-height:44px;font-weight:600;cursor:pointer;list-style:none;user-select:none}
+.menu summary{display:grid;place-items:center;width:44px;height:44px;margin-right:-10px;cursor:pointer;list-style:none;border-radius:6px}
 .menu summary::-webkit-details-marker{display:none}
-.bars{width:24px;height:12px;box-sizing:border-box;border:solid #D4E33A;border-width:3px 0;transition:height .15s}
-.menu[open] .bars{height:3px;border-width:3px 0 0}
-.menu nav{position:absolute;right:0;top:calc(100% + 8px);z-index:5;width:232px;box-sizing:border-box;padding:10px;background:#FFFFFF;border:1px solid #C9D8D2;border-radius:6px;display:flex;flex-direction:column}
-.menu nav a{padding:10px 14px;border-radius:3px;color:#12241F;font-size:19px;text-decoration:none}
+.menu summary .i{width:28px;height:28px}
+.menu .close,.menu[open] .open{display:none}
+.menu[open] .close{display:block}
+.menu nav{position:absolute;right:0;top:calc(100% + 6px);z-index:5;width:216px;box-sizing:border-box;padding:8px;background:#FFFFFF;border:1px solid #C9D8D2;border-radius:8px;display:flex;flex-direction:column}
+.menu nav a{display:flex;align-items:center;gap:14px;padding:10px 12px;border-radius:5px;color:#12241F;font-size:18px;text-decoration:none}
 .menu nav a:hover{background:#EAF1EE;color:#12241F}
-.menu nav .cta{margin-top:6px;background:#D4E33A;font-weight:600}
-.menu nav .cta:hover{background:#C4D42A}
-.menu summary:focus-visible{outline:3px solid #FFFFFF;outline-offset:3px}
+.menu nav .i{color:#1B6A57}
+.menu summary:focus-visible{outline:3px solid #FFFFFF;outline-offset:0}
 .menu nav a:focus-visible{outline-color:#1B6A57;outline-offset:-3px}
 .court{flex:0 1 max(320px,33vw);max-width:420px;min-width:0;margin:0 auto}
 @media (max-width:967px){.court{flex-basis:min(100%,460px);max-width:460px}}
-@media (prefers-reduced-motion:reduce){.bars{transition:none}}
+:root{--gap:clamp(44px,6vw,76px)}
+.simple .t,article:not(.simple) .p,section:not(.simple) .p{display:none!important}
+.head{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;margin-bottom:18px}
+.head h2{min-width:0}
+.switch{flex:none;display:flex;padding:3px;min-height:44px;box-sizing:border-box;background:#EAF1EE;color:#48615A;border:0;border-radius:8px}
+.switch span{display:grid;place-items:center;width:40px;height:38px;border-radius:6px}
+.switch .code,.simple .switch .chat{background:#0E3F34;color:#FFFFFF}
+.simple .switch .code{background:none;color:inherit}
+.dark .switch{background:#1F5A4B;color:#CFE0DA}
+.dark .switch .code,.dark.simple .switch .chat{background:#D4E33A;color:#12241F}
+.dark.simple .switch .code{background:none;color:inherit}
+.step{display:flex;gap:14px;margin:0}
+.step+.step{margin-top:12px}
+.step .i{margin-top:2px;color:#1B6A57}
+.iconbtn{display:grid;place-items:center;width:44px;height:44px;padding:0;background:#1F5A4B;color:#FFFFFF;border:0;border-radius:8px}
+.iconbtn:hover{background:#2A6B5B}
+.skill{display:flex;gap:16px}
+.skill>.i{width:28px;height:28px;color:#1B6A57}
+.out{display:inline-flex;align-items:center;gap:8px}
+.out .i{width:20px;height:20px}
+.links{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.links a{display:flex;align-items:center;gap:12px;min-height:52px;box-sizing:border-box;padding:0 16px;background:#EAF1EE;border-radius:8px;font-size:18px;text-decoration:none}
+.links a:hover{background:#0E3F34;color:#FFFFFF}
+.facts p{display:flex;gap:14px;margin:0}
+.facts .i{color:#1B6A57}
+.hint{display:flex;align-items:center;gap:10px}
 </style>
 </head>
 <body>
+<!-- Icons: Tabler Icons, MIT License, https://tabler.io/icons -->
+<svg width="0" height="0" style="position: absolute" aria-hidden="true">
+<symbol id="i-activity-heartbeat" viewBox="0 0 24 24"><path d="M3 12h4.5l1.5 -6l4 12l2 -9l1.5 3h4.5" /></symbol>
+<symbol id="i-alert-triangle" viewBox="0 0 24 24"><path d="M12 9v4" /> <path d="M10.363 3.591l-8.106 13.534a1.914 1.914 0 0 0 1.636 2.871h16.214a1.914 1.914 0 0 0 1.636 -2.87l-8.106 -13.536a1.914 1.914 0 0 0 -3.274 0" /> <path d="M12 16h.01" /></symbol>
+<symbol id="i-arrow-up-right" viewBox="0 0 24 24"><path d="M17 7l-10 10" /> <path d="M8 7l9 0l0 9" /></symbol>
+<symbol id="i-ball-tennis" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" /> <path d="M6 5.3a9 9 0 0 1 0 13.4" /> <path d="M18 5.3a9 9 0 0 0 0 13.4" /></symbol>
+<symbol id="i-brand-github" viewBox="0 0 24 24"><path d="M9 19c-4.3 1.4 -4.3 -2.5 -6 -3m12 5v-3.5c0 -1 .1 -1.4 -.5 -2c2.8 -.3 5.5 -1.4 5.5 -6a4.6 4.6 0 0 0 -1.3 -3.2a4.2 4.2 0 0 0 -.1 -3.2s-1.1 -.3 -3.5 1.3a12.3 12.3 0 0 0 -6.2 0c-2.4 -1.6 -3.5 -1.3 -3.5 -1.3a4.2 4.2 0 0 0 -.1 3.2a4.6 4.6 0 0 0 -1.3 3.2c0 4.6 2.7 5.7 5.5 6c-.6 .6 -.6 1.2 -.5 2v3.5" /></symbol>
+<symbol id="i-brand-linkedin" viewBox="0 0 24 24"><path d="M8 11v5" /> <path d="M8 8v.01" /> <path d="M12 16v-5" /> <path d="M16 16v-3a2 2 0 1 0 -4 0" /> <path d="M3 7a4 4 0 0 1 4 -4h10a4 4 0 0 1 4 4v10a4 4 0 0 1 -4 4h-10a4 4 0 0 1 -4 -4l0 -10" /></symbol>
+<symbol id="i-briefcase" viewBox="0 0 24 24"><path d="M3 9a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v9a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2l0 -9" /> <path d="M8 7v-2a2 2 0 0 1 2 -2h4a2 2 0 0 1 2 2v2" /> <path d="M12 12l0 .01" /> <path d="M3 13a20 20 0 0 0 18 0" /></symbol>
+<symbol id="i-certificate" viewBox="0 0 24 24"><path d="M12 15a3 3 0 1 0 6 0a3 3 0 1 0 -6 0" /> <path d="M13 17.5v4.5l2 -1.5l2 1.5v-4.5" /> <path d="M10 19h-5a2 2 0 0 1 -2 -2v-10c0 -1.1 .9 -2 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -1 1.73" /> <path d="M6 9l12 0" /> <path d="M6 12l3 0" /> <path d="M6 15l2 0" /></symbol>
+<symbol id="i-circle-check" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" /> <path d="M9 12l2 2l4 -4" /></symbol>
+<symbol id="i-circle-x" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 18 0a9 9 0 1 0 -18 0" /> <path d="M10 10l4 4m0 -4l-4 4" /></symbol>
+<symbol id="i-code" viewBox="0 0 24 24"><path d="M7 8l-4 4l4 4" /> <path d="M17 8l4 4l-4 4" /> <path d="M14 4l-4 16" /></symbol>
+<symbol id="i-flask" viewBox="0 0 24 24"><path d="M9 3l6 0" /> <path d="M10 9l4 0" /> <path d="M10 3v6l-4 11a.7 .7 0 0 0 .5 1h11a.7 .7 0 0 0 .5 -1l-4 -11v-6" /></symbol>
+<symbol id="i-hammer" viewBox="0 0 24 24"><path d="M11.414 10l-7.383 7.418a2.091 2.091 0 0 0 0 2.967a2.11 2.11 0 0 0 2.976 0l7.407 -7.385" /> <path d="M18.121 15.293l2.586 -2.586a1 1 0 0 0 0 -1.414l-7.586 -7.586a1 1 0 0 0 -1.414 0l-2.586 2.586a1 1 0 0 0 0 1.414l7.586 7.586a1 1 0 0 0 1.414 0" /></symbol>
+<symbol id="i-indent-increase" viewBox="0 0 24 24"><path d="M20 6l-11 0" /> <path d="M20 12l-7 0" /> <path d="M20 18l-11 0" /> <path d="M4 8l4 4l-4 4" /></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-10" /> <path d="M3 7l9 6l9 -6" /></symbol>
+<symbol id="i-menu-2" viewBox="0 0 24 24"><path d="M4 6l16 0" /> <path d="M4 12l16 0" /> <path d="M4 18l16 0" /></symbol>
+<symbol id="i-message-circle" viewBox="0 0 24 24"><path d="M3 20l1.3 -3.9c-2.324 -3.437 -1.426 -7.872 2.1 -10.374c3.526 -2.501 8.59 -2.296 11.845 .48c3.255 2.777 3.695 7.266 1.029 10.501c-2.666 3.235 -7.615 4.215 -11.574 2.293l-4.7 1" /></symbol>
+<symbol id="i-pencil" viewBox="0 0 24 24"><path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" /> <path d="M13.5 6.5l4 4" /></symbol>
+<symbol id="i-player-pause" viewBox="0 0 24 24"><path d="M6 6a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v12a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1l0 -12" /> <path d="M14 6a1 1 0 0 1 1 -1h2a1 1 0 0 1 1 1v12a1 1 0 0 1 -1 1h-2a1 1 0 0 1 -1 -1l0 -12" /></symbol>
+<symbol id="i-player-play" viewBox="0 0 24 24"><path d="M7 4v16l13 -8l-13 -8" /></symbol>
+<symbol id="i-repeat" viewBox="0 0 24 24"><path d="M4 12v-3a3 3 0 0 1 3 -3h13m-3 -3l3 3l-3 3" /> <path d="M20 12v3a3 3 0 0 1 -3 3h-13m3 3l-3 -3l3 -3" /></symbol>
+<symbol id="i-rocket" viewBox="0 0 24 24"><path d="M4 13a8 8 0 0 1 7 7a6 6 0 0 0 3 -5a9 9 0 0 0 6 -8a3 3 0 0 0 -3 -3a9 9 0 0 0 -8 6a6 6 0 0 0 -5 3" /> <path d="M7 14a6 6 0 0 0 -3 6a6 6 0 0 0 6 -3" /> <path d="M14 9a1 1 0 1 0 2 0a1 1 0 1 0 -2 0" /></symbol>
+<symbol id="i-school" viewBox="0 0 24 24"><path d="M22 9l-10 -4l-10 4l10 4l10 -4v6" /> <path d="M6 10.6v5.4a6 3 0 0 0 12 0v-5.4" /></symbol>
+<symbol id="i-server-2" viewBox="0 0 24 24"><path d="M3 7a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v2a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3v-2" /> <path d="M3 15a3 3 0 0 1 3 -3h12a3 3 0 0 1 3 3v2a3 3 0 0 1 -3 3h-12a3 3 0 0 1 -3 -3l0 -2" /> <path d="M7 8l0 .01" /> <path d="M7 16l0 .01" /> <path d="M11 8h6" /> <path d="M11 16h6" /></symbol>
+<symbol id="i-stars" viewBox="0 0 24 24"><path d="M17.8 19.817l-2.172 1.138a.392 .392 0 0 1 -.568 -.41l.415 -2.411l-1.757 -1.707a.389 .389 0 0 1 .217 -.665l2.428 -.352l1.086 -2.193a.392 .392 0 0 1 .702 0l1.086 2.193l2.428 .352a.39 .39 0 0 1 .217 .665l-1.757 1.707l.414 2.41a.39 .39 0 0 1 -.567 .411l-2.172 -1.138" /> <path d="M6.2 19.817l-2.172 1.138a.392 .392 0 0 1 -.568 -.41l.415 -2.411l-1.757 -1.707a.389 .389 0 0 1 .217 -.665l2.428 -.352l1.086 -2.193a.392 .392 0 0 1 .702 0l1.086 2.193l2.428 .352a.39 .39 0 0 1 .217 .665l-1.757 1.707l.414 2.41a.39 .39 0 0 1 -.567 .411l-2.172 -1.138" /> <path d="M12 9.817l-2.172 1.138a.392 .392 0 0 1 -.568 -.41l.415 -2.411l-1.757 -1.707a.389 .389 0 0 1 .217 -.665l2.428 -.352l1.086 -2.193a.392 .392 0 0 1 .702 0l1.086 2.193l2.428 .352a.39 .39 0 0 1 .217 .665l-1.757 1.707l.414 2.41a.39 .39 0 0 1 -.567 .411l-2.172 -1.138" /></symbol>
+<symbol id="i-tool" viewBox="0 0 24 24"><path d="M7 10h3v-3l-3.5 -3.5a6 6 0 0 1 8 8l6 6a2 2 0 0 1 -3 3l-6 -6a6 6 0 0 1 -8 -8l3.5 3.5" /></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6l-12 12" /> <path d="M6 6l12 12" /></symbol>
+</svg>
 <div style="box-sizing: border-box; background: #FFFFFF; color: #12241F; font-family: Archivo, system-ui, sans-serif; font-size: 18px; line-height: 1.55">
 
 <div style="background: #0E3F34; color: #FFFFFF; padding: 0 clamp(20px, 6vw, 80px)">
 <div style="max-width: 1120px; margin: 0 auto">
-<header style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 32px; padding: 24px 0">
+<header style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 32px; padding: 14px 0">
 <div style="font-weight: 600">Nik Syahmi Irfan</div>
 <details class="menu">
-<summary>Menu<span class="bars" aria-hidden="true"></span></summary>
+<summary aria-label="Menu"><svg class="i open" aria-hidden="true"><use href="#i-menu-2"/></svg><svg class="i close" aria-hidden="true"><use href="#i-x"/></svg></summary>
 <nav aria-label="Main">
-<a href="#work">Work</a>
-<a href="#skills">Experience</a>
-<a href="blog/">Blog</a>
-<a class="cta" href="#contact">Contact</a>
+<a href="#work"><svg class="i" aria-hidden="true"><use href="#i-briefcase"/></svg>Work</a>
+<a href="#skills"><svg class="i" aria-hidden="true"><use href="#i-stars"/></svg>Experience</a>
+<a href="blog/"><svg class="i" aria-hidden="true"><use href="#i-pencil"/></svg>Blog</a>
+<a href="#contact"><svg class="i" aria-hidden="true"><use href="#i-mail"/></svg>Contact</a>
 </nav>
 </details>
 </header>
-<section style="display: flex; flex-wrap: wrap; align-items: center; gap: 48px 32px; padding: 56px 0 72px">
+<section style="display: flex; flex-wrap: wrap; align-items: center; gap: 24px 32px; padding: clamp(20px, 4.4vw, 56px) 0 clamp(24px, 4.4vw, 56px)">
 <div style="flex: 1 1 min(100%, 500px); min-width: 0">
 <h1 style="margin: 0; max-width: 1000px; font-weight: 600; font-stretch: 118%; font-size: clamp(36px, 5.9vw, 76px); line-height: 1.02; letter-spacing: -0.03em; text-wrap: balance">I engineer the manual work out of infrastructure.</h1>
-<p style="margin: 32px 0 0; max-width: 640px; font-size: 21px; line-height: 1.5; color: #CFE0DA">Experienced software engineer in backend, data, and DevOps. Here are three of the systems I've built, and why they exist.</p>
-<p style="margin: 20px 0 0; max-width: 640px; color: #CFE0DA">Too many buzzwords? Press Simplify on any section.</p>
+<p style="margin: clamp(18px, 2.4vw, 32px) 0 0; max-width: 640px; font-size: 21px; line-height: 1.5; color: #CFE0DA">Experienced software engineer in backend, data, and DevOps. Here are three of the systems I've built, and why they exist.</p>
+<p class="hint" style="margin: 16px 0 0; color: #CFE0DA"><span>Too many buzzwords? Tap <svg class="i" role="img" aria-label="the speech bubble" style="display: inline-block; vertical-align: -6px; color: #D4E33A"><use href="#i-message-circle"/></svg> on any section.</span></p>
 </div>
 <div class="court">
 <svg id="court" style="display: block; width: 100%; height: auto; overflow: visible" viewBox="14 28 452 362" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Animated tennis point. The near player's first serve hits the net. The second serve goes in, and they win the rally.">
@@ -97,7 +153,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #1B6A57;outline-offset:3p
 </svg>
 <div style="display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: 6px; padding: 0 2%; min-height: 46px">
 <div style="display: flex; align-items: center; gap: 10px; font-weight: 600"><span style="width: 12px; height: 12px; border-radius: 50%; background: #D4E33A" id="rally-dot"></span><span id="rally-text">Retry is in</span></div>
-<button type="button" id="rally" aria-label="Play the tennis animation" style="min-height: 44px; padding: 0 14px; background: transparent; color: #FFFFFF; border: 0; text-decoration: underline; text-underline-offset: 4px">Play</button>
+<button type="button" id="rally" class="iconbtn" aria-label="Play the tennis animation"><svg class="i" aria-hidden="true"><use href="#i-player-play"/></svg></button>
 </div>
 </div>
 </section>
@@ -107,27 +163,29 @@ button:focus-visible,a:focus-visible{outline:3px solid #1B6A57;outline-offset:3p
 <main style="padding: 0 clamp(20px, 6vw, 80px)">
 <div id="work" style="max-width: 1120px; margin: 0 auto">
 
-<article style="display: flex; flex-wrap: wrap; align-items: center; gap: 40px 72px; padding: 104px 0">
+<article style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 24px 72px; padding: var(--gap) 0">
 <div style="flex: 1 1 340px; min-width: 0">
-<div style="display: grid; margin-bottom: 20px">
-<h2 style="margin: 0; grid-area: 1 / 1; visibility: var(--tech); font-weight: 600; font-stretch: 110%; font-size: clamp(30px, 3vw, 36px); line-height: 1.12; letter-spacing: -0.02em">Terraform requests that provision themselves</h2>
-<h2 style="margin: 0; grid-area: 1 / 1; visibility: var(--plain); font-weight: 600; font-stretch: 110%; font-size: clamp(30px, 3vw, 36px); line-height: 1.12; letter-spacing: -0.02em">Requests that set themselves up</h2>
+<div class="head">
+<div style="display: grid; min-width: 0">
+<h2 class="t" style="margin: 0; grid-area: 1 / 1; font-weight: 600; font-stretch: 110%; font-size: clamp(25px, 3vw, 36px); line-height: 1.12; letter-spacing: -0.02em">Terraform requests that provision themselves</h2>
+<h2 class="p" style="margin: 0; grid-area: 1 / 1; font-weight: 600; font-stretch: 110%; font-size: clamp(25px, 3vw, 36px); line-height: 1.12; letter-spacing: -0.02em">Requests that set themselves up</h2>
+</div>
+<button type="button" class="switch" data-simplify="provisioning" aria-pressed="false" aria-label="Plain-language version: provisioning" title="Switch to plain language"><span class="code"><svg class="i" aria-hidden="true"><use href="#i-code"/></svg></span><span class="chat"><svg class="i" aria-hidden="true"><use href="#i-message-circle"/></svg></span></button>
 </div>
 <div style="display: grid">
-<div style="grid-area: 1 / 1; min-width: 0; visibility: var(--tech)">
-<p style="margin: 0"><strong style="font-weight: 600">Problem.</strong> Provisioning depended on manual steps that were hard to standardise at scale.</p>
-<p style="margin: 12px 0 0"><strong style="font-weight: 600">Approach.</strong> I connected the ServiceNow API to Temporal workflows and made OPA policy the gatekeeper, so governance is enforced along the way.</p>
-<p style="margin: 12px 0 0"><strong style="font-weight: 600">Result.</strong> 80% of the manual intervention is gone.</p>
+<div class="t" style="grid-area: 1 / 1; min-width: 0">
+<p class="step"><svg class="i" aria-hidden="true"><use href="#i-alert-triangle"/></svg><span><span class="sr">Problem: </span>Provisioning depended on manual steps that were hard to standardise at scale.</span></p>
+<p class="step"><svg class="i" aria-hidden="true"><use href="#i-tool"/></svg><span><span class="sr">Approach: </span>I connected the ServiceNow API to Temporal workflows and made OPA policy the gatekeeper, so governance is enforced along the way.</span></p>
+<p class="step"><svg class="i" aria-hidden="true"><use href="#i-circle-check"/></svg><span><span class="sr">Result: </span>80% of the manual intervention is gone.</span></p>
 </div>
-<div style="grid-area: 1 / 1; min-width: 0; visibility: var(--plain)">
+<div class="p" style="grid-area: 1 / 1; min-width: 0">
 <p style="margin: 0">Teams need computing power to do their work, and setting it up used to mean people working through steps by hand.</p>
 <p style="margin: 12px 0 0">I built a system that takes the request, checks it against the rules, and sets everything up. Most of the manual work, 80% of it, is gone.</p>
 </div>
 </div>
-<button type="button" data-simplify="provisioning" aria-label="Simplify: provisioning" style="margin-top: 28px; min-height: 46px; padding: 0 20px; background: #FFFFFF; color: #0E3F34; border: 2px solid #0E3F34; border-radius: 3px">Simplify</button>
 </div>
 <div style="flex: 1 1 380px; min-width: 0; box-sizing: border-box; background: #EAF1EE; border-radius: 6px; padding: clamp(24px, 3.4vw, 44px) clamp(20px, 3.1vw, 40px); display: grid">
-<div style="grid-area: 1 / 1; display: flex; flex-direction: column; visibility: var(--tech)">
+<div class="t" style="grid-area: 1 / 1; display: flex; flex-direction: column">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 16px; background: #FFFFFF; border: 1px solid #A9C2B9; border-radius: 4px; padding: 15px 18px"><span style="font-weight: 600">ServiceNow</span><span style="font-size: 16px; color: #48615A">Request comes in</span></div>
 <div style="width: 2px; height: 24px; background: #0E3F34; margin-left: 32px"></div>
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 16px; background: #FFFFFF; border: 1px solid #A9C2B9; border-radius: 4px; padding: 15px 18px"><span style="font-weight: 600">Temporal</span><span style="font-size: 16px; color: #48615A">Runs and retries the workflow</span></div>
@@ -136,7 +194,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #1B6A57;outline-offset:3p
 <div style="width: 2px; height: 24px; background: #0E3F34; margin-left: 32px"></div>
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 16px; background: #0E3F34; color: #FFFFFF; border: 1px solid #0E3F34; border-radius: 4px; padding: 15px 18px"><span style="font-weight: 600">Terraform</span><span style="font-size: 16px; color: #CFE0DA">Applies the change</span></div>
 </div>
-<div style="grid-area: 1 / 1; display: flex; flex-direction: column; visibility: var(--plain)">
+<div class="p" style="grid-area: 1 / 1; display: flex; flex-direction: column">
 <div style="background: #FFFFFF; border: 1px solid #A9C2B9; border-radius: 4px; padding: 15px 18px; font-weight: 600">Someone asks for what they need</div>
 <div style="width: 2px; height: 24px; background: #0E3F34; margin-left: 32px"></div>
 <div style="background: #FFFFFF; border: 1px solid #A9C2B9; border-radius: 4px; padding: 15px 18px; font-weight: 600">The system picks it up</div>
@@ -148,7 +206,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #1B6A57;outline-offset:3p
 </div>
 </article>
 
-<article style="display: flex; flex-wrap: wrap-reverse; align-items: center; gap: 40px 72px; padding: 0 0 104px">
+<article style="display: flex; flex-wrap: wrap-reverse; align-items: flex-end; gap: 24px 72px; padding: 0 0 var(--gap)">
 <div role="img" aria-label="Ten people used to triage CI failures. Now three do." style="flex: 1 1 380px; min-width: 0; box-sizing: border-box; background: #EAF1EE; border-radius: 6px; padding: clamp(28px, 4vw, 52px) clamp(20px, 3.1vw, 40px); display: flex; flex-direction: column; gap: 36px">
 <div><div style="display: grid; grid-template-columns: repeat(10, minmax(0, 28px)); gap: clamp(5px, 0.8vw, 10px)">
 <span style="aspect-ratio: 1; border-radius: 50%; background: #0E3F34"></span><span style="aspect-ratio: 1; border-radius: 50%; background: #0E3F34"></span><span style="aspect-ratio: 1; border-radius: 50%; background: #0E3F34"></span><span style="aspect-ratio: 1; border-radius: 50%; background: #0E3F34"></span><span style="aspect-ratio: 1; border-radius: 50%; background: #0E3F34"></span><span style="aspect-ratio: 1; border-radius: 50%; background: #0E3F34"></span><span style="aspect-ratio: 1; border-radius: 50%; background: #0E3F34"></span><span style="aspect-ratio: 1; border-radius: 50%; background: #0E3F34"></span><span style="aspect-ratio: 1; border-radius: 50%; background: #0E3F34"></span><span style="aspect-ratio: 1; border-radius: 50%; background: #0E3F34"></span>
@@ -159,43 +217,47 @@ button:focus-visible,a:focus-visible{outline:3px solid #1B6A57;outline-offset:3p
 </div><div style="margin-top: 12px; color: #48615A">After: three people</div></div>
 </div>
 <div style="flex: 1 1 340px; min-width: 0">
-<div style="display: grid; margin-bottom: 20px">
-<h2 style="margin: 0; grid-area: 1 / 1; visibility: var(--tech); font-weight: 600; font-stretch: 110%; font-size: clamp(30px, 3vw, 36px); line-height: 1.12; letter-spacing: -0.02em">CI failures, sorted before anyone looks</h2>
-<h2 style="margin: 0; grid-area: 1 / 1; visibility: var(--plain); font-weight: 600; font-stretch: 110%; font-size: clamp(30px, 3vw, 36px); line-height: 1.12; letter-spacing: -0.02em">Failed checks that sort themselves out</h2>
+<div class="head">
+<div style="display: grid; min-width: 0">
+<h2 class="t" style="margin: 0; grid-area: 1 / 1; font-weight: 600; font-stretch: 110%; font-size: clamp(25px, 3vw, 36px); line-height: 1.12; letter-spacing: -0.02em">CI failures, sorted before anyone looks</h2>
+<h2 class="p" style="margin: 0; grid-area: 1 / 1; font-weight: 600; font-stretch: 110%; font-size: clamp(25px, 3vw, 36px); line-height: 1.12; letter-spacing: -0.02em">Failed checks that sort themselves out</h2>
+</div>
+<button type="button" class="switch" data-simplify="CI failures" aria-pressed="false" aria-label="Plain-language version: CI failures" title="Switch to plain language"><span class="code"><svg class="i" aria-hidden="true"><use href="#i-code"/></svg></span><span class="chat"><svg class="i" aria-hidden="true"><use href="#i-message-circle"/></svg></span></button>
 </div>
 <div style="display: grid">
-<div style="grid-area: 1 / 1; min-width: 0; visibility: var(--tech)">
-<p style="margin: 0"><strong style="font-weight: 600">Problem.</strong> Ten people were spending time working out which CI failures mattered.</p>
-<p style="margin: 12px 0 0"><strong style="font-weight: 600">Approach.</strong> A CI health system that pulls from multiple data sources and classifies results across 15 microservices.</p>
-<p style="margin: 12px 0 0"><strong style="font-weight: 600">Result.</strong> Three people now cover the same triage.</p>
+<div class="t" style="grid-area: 1 / 1; min-width: 0">
+<p class="step"><svg class="i" aria-hidden="true"><use href="#i-alert-triangle"/></svg><span><span class="sr">Problem: </span>Ten people were spending time working out which CI failures mattered.</span></p>
+<p class="step"><svg class="i" aria-hidden="true"><use href="#i-tool"/></svg><span><span class="sr">Approach: </span>A CI health system that pulls from multiple data sources and classifies results across 15 microservices.</span></p>
+<p class="step"><svg class="i" aria-hidden="true"><use href="#i-circle-check"/></svg><span><span class="sr">Result: </span>Three people now cover the same triage.</span></p>
 </div>
-<div style="grid-area: 1 / 1; min-width: 0; visibility: var(--plain)">
+<div class="p" style="grid-area: 1 / 1; min-width: 0">
 <p style="margin: 0">Every time engineers change software, automatic checks run. When one fails, someone has to work out whether it matters.</p>
 <p style="margin: 12px 0 0">I built a system that sorts those failures by itself. The job used to take ten people, and now it takes three.</p>
 </div>
 </div>
-<button type="button" data-simplify="CI failures" aria-label="Simplify: CI failures" style="margin-top: 28px; min-height: 46px; padding: 0 20px; background: #FFFFFF; color: #0E3F34; border: 2px solid #0E3F34; border-radius: 3px">Simplify</button>
 </div>
 </article>
 
-<article style="display: flex; flex-wrap: wrap; align-items: center; gap: 40px 72px; padding: 0 0 112px">
+<article style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 24px 72px; padding: 0 0 var(--gap)">
 <div style="flex: 1 1 340px; min-width: 0">
-<h2 style="margin: 0 0 20px; font-weight: 600; font-stretch: 110%; font-size: clamp(30px, 3vw, 36px); line-height: 1.12; letter-spacing: -0.02em">Failures that explain themselves</h2>
-<div style="display: grid">
-<div style="grid-area: 1 / 1; min-width: 0; visibility: var(--tech)">
-<p style="margin: 0"><strong style="font-weight: 600">Problem.</strong> Finding a root cause means reading workflow logs and pod events side by side.</p>
-<p style="margin: 12px 0 0"><strong style="font-weight: 600">Approach.</strong> An LLM-assisted tool that ingests both and translates the failure into a natural-language summary.</p>
-<p style="margin: 12px 0 0"><strong style="font-weight: 600">Status.</strong> Prototype built.</p>
+<div class="head">
+<h2 style="margin: 0; font-weight: 600; font-stretch: 110%; font-size: clamp(25px, 3vw, 36px); line-height: 1.12; letter-spacing: -0.02em">Failures that explain themselves</h2>
+<button type="button" class="switch" data-simplify="root-cause tool" aria-pressed="false" aria-label="Plain-language version: root-cause tool" title="Switch to plain language"><span class="code"><svg class="i" aria-hidden="true"><use href="#i-code"/></svg></span><span class="chat"><svg class="i" aria-hidden="true"><use href="#i-message-circle"/></svg></span></button>
 </div>
-<div style="grid-area: 1 / 1; min-width: 0; visibility: var(--plain)">
+<div style="display: grid">
+<div class="t" style="grid-area: 1 / 1; min-width: 0">
+<p class="step"><svg class="i" aria-hidden="true"><use href="#i-alert-triangle"/></svg><span><span class="sr">Problem: </span>Finding a root cause means reading workflow logs and pod events side by side.</span></p>
+<p class="step"><svg class="i" aria-hidden="true"><use href="#i-tool"/></svg><span><span class="sr">Approach: </span>An LLM-assisted tool that ingests both and translates the failure into a natural-language summary.</span></p>
+<p class="step"><svg class="i" aria-hidden="true"><use href="#i-flask"/></svg><span><span class="sr">Status: </span>Prototype built.</span></p>
+</div>
+<div class="p" style="grid-area: 1 / 1; min-width: 0">
 <p style="margin: 0">When software breaks, the reason is usually buried in long technical records.</p>
 <p style="margin: 12px 0 0">I built a prototype that uses AI to read them and say what went wrong. It's like a mechanic telling you what's wrong with the car, instead of handing you the wiring diagram.</p>
 </div>
 </div>
-<button type="button" data-simplify="root-cause tool" aria-label="Simplify: root-cause tool" style="margin-top: 28px; min-height: 46px; padding: 0 20px; background: #FFFFFF; color: #0E3F34; border: 2px solid #0E3F34; border-radius: 3px">Simplify</button>
 </div>
 <div style="flex: 1 1 380px; min-width: 0; box-sizing: border-box; background: #EAF1EE; border-radius: 6px; padding: clamp(24px, 3.4vw, 44px) clamp(20px, 3.1vw, 40px); display: grid">
-<div style="grid-area: 1 / 1; display: flex; flex-direction: column; visibility: var(--tech)">
+<div class="t" style="grid-area: 1 / 1; display: flex; flex-direction: column">
 <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px">
 <div style="background: #FFFFFF; border: 1px solid #A9C2B9; border-radius: 4px; padding: 15px 18px; font-weight: 600">Temporal workflow logs</div>
 <div style="background: #FFFFFF; border: 1px solid #A9C2B9; border-radius: 4px; padding: 15px 18px; font-weight: 600">Kubernetes pod events</div>
@@ -203,7 +265,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #1B6A57;outline-offset:3p
 <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px"><div style="width: 2px; height: 28px; background: #0E3F34; margin: 0 auto"></div><div style="width: 2px; height: 28px; background: #0E3F34; margin: 0 auto"></div></div>
 <div style="flex: 1; background: #0E3F34; color: #FFFFFF; border-radius: 4px; padding: 20px 22px"><div style="font-weight: 600">Example summary</div><div style="margin-top: 6px; color: #CFE0DA">The pod ran out of memory and restarted, so the workflow step timed out.</div></div>
 </div>
-<div style="grid-area: 1 / 1; display: flex; flex-direction: column; visibility: var(--plain)">
+<div class="p" style="grid-area: 1 / 1; display: flex; flex-direction: column">
 <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px">
 <div style="background: #FFFFFF; border: 1px solid #A9C2B9; border-radius: 4px; padding: 15px 18px; font-weight: 600">What the job was doing</div>
 <div style="background: #FFFFFF; border: 1px solid #A9C2B9; border-radius: 4px; padding: 15px 18px; font-weight: 600">What the machine was doing</div>
@@ -216,21 +278,23 @@ button:focus-visible,a:focus-visible{outline:3px solid #1B6A57;outline-offset:3p
 </div>
 </main>
 
-<section style="background: #0E3F34; color: #FFFFFF; padding: 96px clamp(20px, 6vw, 80px)">
-<div style="max-width: 1120px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 40px 72px">
+<section class="dark" style="background: #0E3F34; color: #FFFFFF; padding: var(--gap) clamp(20px, 6vw, 80px)">
+<div style="max-width: 1120px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: flex-start; gap: 28px 72px">
 <div style="flex: 1 1 340px; min-width: 0">
-<h2 style="margin: 0 0 20px; font-weight: 600; font-stretch: 110%; font-size: clamp(32px, 3.6vw, 44px); line-height: 1.08; letter-spacing: -0.02em; text-wrap: balance">I love building things, and breaking them</h2>
+<div class="head">
+<h2 style="margin: 0; font-weight: 600; font-stretch: 110%; font-size: clamp(27px, 3.6vw, 44px); line-height: 1.08; letter-spacing: -0.02em; text-wrap: balance">I love building things, and breaking them</h2>
+<button type="button" class="switch" data-simplify="failed release" aria-pressed="false" aria-label="Plain-language version: failed release" title="Switch to plain language"><span class="code"><svg class="i" aria-hidden="true"><use href="#i-code"/></svg></span><span class="chat"><svg class="i" aria-hidden="true"><use href="#i-message-circle"/></svg></span></button>
+</div>
 <div style="display: grid">
-<div style="grid-area: 1 / 1; min-width: 0; visibility: var(--tech)">
+<div class="t" style="grid-area: 1 / 1; min-width: 0">
 <p style="margin: 0; color: #CFE0DA">My most memorable failure was a Kubernetes deployment that wouldn't go out. The cause was one missing indent in the manifest.</p>
 <p style="margin: 12px 0 0; color: #CFE0DA">These days I build systems that expect failure. They retry, recover, and say what went wrong.</p>
 </div>
-<div style="grid-area: 1 / 1; min-width: 0; visibility: var(--plain)">
+<div class="p" style="grid-area: 1 / 1; min-width: 0">
 <p style="margin: 0; color: #CFE0DA">My most memorable failure was a release that wouldn't go out, all because one line in a settings file started in the wrong place.</p>
 <p style="margin: 12px 0 0; color: #CFE0DA">These days I build systems that expect things to go wrong, and recover when they do.</p>
 </div>
 </div>
-<button type="button" data-simplify="failed release" aria-label="Simplify: failed release" style="margin-top: 28px; min-height: 46px; padding: 0 20px; background: transparent; color: #FFFFFF; border: 2px solid #FFFFFF; border-radius: 3px">Simplify</button>
 </div>
 <div style="flex: 1 1 380px; min-width: 0; box-sizing: border-box; background: #FFFFFF; color: #12241F; border-radius: 6px; padding: 28px clamp(20px, 2.6vw, 32px)">
 <div style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 16px; line-height: 1.7; white-space: pre; overflow-x: auto">spec:
@@ -238,54 +302,55 @@ button:focus-visible,a:focus-visible{outline:3px solid #1B6A57;outline-offset:3p
   - name: api
 <span id="line" style="display: inline-block; padding: 0 6px; margin-left: calc(2ch - 6px); background: #F6D5CE; border-radius: 3px">image: api:1.0</span></div>
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 20px; margin-top: 20px; padding-top: 20px; border-top: 1px solid #A9C2B9">
-<div id="status" role="status" style="font-weight: 600; color: #A3281A">Deployment failed</div>
-<button type="button" id="fix" style="min-height: 46px; padding: 0 20px; background: #D4E33A; color: #12241F; border: 0; border-radius: 3px">Fix the indent</button>
+<div id="status" role="status" style="display: flex; align-items: center; gap: 10px; font-weight: 600; color: #A3281A"><svg class="i" aria-hidden="true"><use href="#i-circle-x"/></svg><span>Deployment failed</span></div>
+<button type="button" id="fix" aria-label="Fix the indent" title="Fix the indent" style="display: grid; place-items: center; width: 56px; height: 46px; padding: 0; background: #D4E33A; color: #12241F; border: 0; border-radius: 8px"><svg class="i" aria-hidden="true"><use href="#i-indent-increase"/></svg></button>
 </div>
 </div>
 </div>
 </section>
 
-<section id="skills" style="padding: 104px clamp(20px, 6vw, 80px) 96px">
+<section id="skills" style="padding: var(--gap) clamp(20px, 6vw, 80px)">
 <div style="max-width: 1120px; margin: 0 auto">
-<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px 40px; margin-bottom: 44px">
-<h2 style="margin: 0; font-weight: 600; font-stretch: 110%; font-size: clamp(30px, 3vw, 36px); line-height: 1.12; letter-spacing: -0.02em">What I bring to a team</h2>
-<button type="button" data-simplify="experience" aria-label="Simplify: experience" style="min-height: 46px; padding: 0 20px; background: #FFFFFF; color: #0E3F34; border: 2px solid #0E3F34; border-radius: 3px">Simplify</button>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 20px; margin-bottom: 28px">
+<h2 style="margin: 0; font-weight: 600; font-stretch: 110%; font-size: clamp(25px, 3vw, 36px); line-height: 1.12; letter-spacing: -0.02em">What I bring to a team</h2>
+<button type="button" class="switch" data-simplify="experience" aria-pressed="false" aria-label="Plain-language version: experience" title="Switch to plain language"><span class="code"><svg class="i" aria-hidden="true"><use href="#i-code"/></svg></span><span class="chat"><svg class="i" aria-hidden="true"><use href="#i-message-circle"/></svg></span></button>
 </div>
 <div style="display: grid">
-<div style="grid-area: 1 / 1; min-width: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 36px 72px; align-content: start; visibility: var(--tech)">
-<div><h3 style="margin: 0 0 6px; font-size: 21px; font-weight: 600">Backend and data services</h3><p style="margin: 0">Python and FastAPI microservices processing 50K+ records per run, with API latency cut by 20 to 30%.</p></div>
-<div><h3 style="margin: 0 0 6px; font-size: 21px; font-weight: 600">Workflow automation</h3><p style="margin: 0">Temporal workflows with 99%+ success, and 60 to 80% less manual operational work.</p></div>
-<div><h3 style="margin: 0 0 6px; font-size: 21px; font-weight: 600">Observability</h3><p style="margin: 0">End-to-end Dynatrace monitoring that took incident detection from hours to minutes.</p></div>
-<div><h3 style="margin: 0 0 6px; font-size: 21px; font-weight: 600">Delivery and security</h3><p style="margin: 0">Zero-downtime releases on Kubernetes with GitLab CI/CD, and Snyk built into the development workflow.</p></div>
+<div class="t" style="grid-area: 1 / 1; min-width: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 24px 72px; align-content: start">
+<div class="skill"><svg class="i" aria-hidden="true"><use href="#i-server-2"/></svg><div><h3 style="margin: 0 0 6px; font-size: 21px; font-weight: 600">Backend and data services</h3><p style="margin: 0">Python and FastAPI microservices processing 50K+ records per run, with API latency cut by 20 to 30%.</p></div></div>
+<div class="skill"><svg class="i" aria-hidden="true"><use href="#i-repeat"/></svg><div><h3 style="margin: 0 0 6px; font-size: 21px; font-weight: 600">Workflow automation</h3><p style="margin: 0">Temporal workflows with 99%+ success, and 60 to 80% less manual operational work.</p></div></div>
+<div class="skill"><svg class="i" aria-hidden="true"><use href="#i-activity-heartbeat"/></svg><div><h3 style="margin: 0 0 6px; font-size: 21px; font-weight: 600">Observability</h3><p style="margin: 0">End-to-end Dynatrace monitoring that took incident detection from hours to minutes.</p></div></div>
+<div class="skill"><svg class="i" aria-hidden="true"><use href="#i-rocket"/></svg><div><h3 style="margin: 0 0 6px; font-size: 21px; font-weight: 600">Delivery and security</h3><p style="margin: 0">Zero-downtime releases on Kubernetes with GitLab CI/CD, and Snyk built into the development workflow.</p></div></div>
 </div>
-<div style="grid-area: 1 / 1; min-width: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 36px 72px; align-content: start; visibility: var(--plain)">
-<div><h3 style="margin: 0 0 6px; font-size: 21px; font-weight: 600">The parts you don't see</h3><p style="margin: 0">I build the software behind the scenes that other software relies on, and I make it faster.</p></div>
-<div><h3 style="margin: 0 0 6px; font-size: 21px; font-weight: 600">Jobs that run themselves</h3><p style="margin: 0">Long, multi-step tasks succeed more than 99% of the time, with far less work by hand.</p></div>
-<div><h3 style="margin: 0 0 6px; font-size: 21px; font-weight: 600">Early warnings</h3><p style="margin: 0">Problems that used to take hours to notice now show up within minutes.</p></div>
-<div><h3 style="margin: 0 0 6px; font-size: 21px; font-weight: 600">Safe updates</h3><p style="margin: 0">New versions go out without switching anything off, and security gaps are caught early.</p></div>
+<div class="p" style="grid-area: 1 / 1; min-width: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 24px 72px; align-content: start">
+<div class="skill"><svg class="i" aria-hidden="true"><use href="#i-server-2"/></svg><div><h3 style="margin: 0 0 6px; font-size: 21px; font-weight: 600">The parts you don't see</h3><p style="margin: 0">I build the software behind the scenes that other software relies on, and I make it faster.</p></div></div>
+<div class="skill"><svg class="i" aria-hidden="true"><use href="#i-repeat"/></svg><div><h3 style="margin: 0 0 6px; font-size: 21px; font-weight: 600">Jobs that run themselves</h3><p style="margin: 0">Long, multi-step tasks succeed more than 99% of the time, with far less work by hand.</p></div></div>
+<div class="skill"><svg class="i" aria-hidden="true"><use href="#i-activity-heartbeat"/></svg><div><h3 style="margin: 0 0 6px; font-size: 21px; font-weight: 600">Early warnings</h3><p style="margin: 0">Problems that used to take hours to notice now show up within minutes.</p></div></div>
+<div class="skill"><svg class="i" aria-hidden="true"><use href="#i-rocket"/></svg><div><h3 style="margin: 0 0 6px; font-size: 21px; font-weight: 600">Safe updates</h3><p style="margin: 0">New versions go out without switching anything off, and security gaps are caught early.</p></div></div>
 </div>
 </div>
 </div>
 </section>
 
-<section style="background: #EAF1EE; padding: 88px clamp(20px, 6vw, 80px)">
+<section style="background: #EAF1EE; padding: var(--gap) clamp(20px, 6vw, 80px)">
 <div style="max-width: 1120px; margin: 0 auto">
-<h2 style="margin: 0 0 36px; font-weight: 600; font-stretch: 110%; font-size: clamp(30px, 3vw, 36px); line-height: 1.12; letter-spacing: -0.02em">Side projects</h2>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 36px 56px">
-<div><h3 style="margin: 0 0 6px; font-size: 21px; font-weight: 600"><a href="https://gajibersih.yominaa.workers.dev/">GajiBersih</a></h3><p style="margin: 0">Works out your take-home pay in Malaysia after statutory deductions and income tax.</p></div>
-<div><h3 style="margin: 0 0 6px; font-size: 21px; font-weight: 600"><a href="https://github.com/niksyahmiirfan/TweetPeace">TweetPeace</a></h3><p style="margin: 0">Finds cyberbullying in tweets, sorts it into categories, and rates how harmful it is.</p></div>
+<h2 style="margin: 0 0 24px; font-weight: 600; font-stretch: 110%; font-size: clamp(25px, 3vw, 36px); line-height: 1.12; letter-spacing: -0.02em">Side projects</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 24px 56px">
+<div><h3 style="margin: 0 0 6px; font-size: 21px; font-weight: 600"><a href="https://gajibersih.yominaa.workers.dev/" class="out">GajiBersih<svg class="i" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></h3><p style="margin: 0">Works out your take-home pay in Malaysia after statutory deductions and income tax.</p></div>
+<div><h3 style="margin: 0 0 6px; font-size: 21px; font-weight: 600"><a href="https://github.com/niksyahmiirfan/TweetPeace" class="out">TweetPeace<svg class="i" aria-hidden="true"><use href="#i-brand-github"/></svg></a></h3><p style="margin: 0">Finds cyberbullying in tweets, sorts it into categories, and rates how harmful it is.</p></div>
 <div><h3 style="margin: 0 0 6px; font-size: 21px; font-weight: 600">BookTrack</h3><p style="margin: 0">Keeps a book collection, its details, and reading status in one place.</p></div>
 </div>
 </div>
 </section>
 
-<footer id="contact" style="padding: 96px clamp(20px, 6vw, 80px) 64px">
+<footer id="contact" style="background: #FFFFFF; padding: var(--gap) clamp(20px, 6vw, 80px) 40px">
 <div style="max-width: 1120px; margin: 0 auto">
 <h2 style="margin: 0; font-weight: 600; font-stretch: 118%; font-size: clamp(36px, 5vw, 64px); line-height: 1.04; letter-spacing: -0.03em">Let's talk</h2>
-<div style="display: flex; flex-wrap: wrap; gap: 4px 32px; margin-top: 20px; font-size: 21px"><a href="mailto:niksyahmiirfan01@gmail.com" style="padding: 9px 0">niksyahmiirfan01@gmail.com</a><a href="https://linkedin.com/in/nik-syahmi" style="padding: 9px 0">LinkedIn</a><a href="https://github.com/niksyahmiirfan" style="padding: 9px 0">GitHub</a></div>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 20px 72px; margin-top: 64px; padding-top: 28px; border-top: 2px solid #12241F; font-size: 16px; color: #48615A">
-<p style="margin: 0">Certified in AWS (Cloud and AI Practitioner), Azure (Administrator Associate and Fundamentals), and Huawei Cloud (Developer Associate).</p>
-<p style="margin: 0">Software engineering degree from Universiti Putra Malaysia. Off the clock: tennis, chess, PC games, and K-dramas.</p>
+<div class="links"><a href="mailto:niksyahmiirfan01@gmail.com"><svg class="i" aria-hidden="true"><use href="#i-mail"/></svg>niksyahmiirfan01@gmail.com</a><a href="https://linkedin.com/in/nik-syahmi" aria-label="LinkedIn" title="LinkedIn"><svg class="i" aria-hidden="true"><use href="#i-brand-linkedin"/></svg></a><a href="https://github.com/niksyahmiirfan" aria-label="GitHub" title="GitHub"><svg class="i" aria-hidden="true"><use href="#i-brand-github"/></svg></a></div>
+<div class="facts" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 16px 48px; margin-top: 40px; padding-top: 24px; border-top: 2px solid #12241F; font-size: 16px; color: #48615A">
+<p><svg class="i" aria-hidden="true"><use href="#i-certificate"/></svg><span>Certified in AWS (Cloud and AI Practitioner), Azure (Administrator Associate and Fundamentals), and Huawei Cloud (Developer Associate).</span></p>
+<p><svg class="i" aria-hidden="true"><use href="#i-school"/></svg><span>Software engineering degree from Universiti Putra Malaysia.</span></p>
+<p><svg class="i" aria-hidden="true"><use href="#i-ball-tennis"/></svg><span>Off the clock: tennis, chess, PC games, and K-dramas.</span></p>
 </div>
 </div>
 </footer>
@@ -298,13 +363,19 @@ document.addEventListener('click', function (e) { if (!m.contains(e.target)) m.o
 document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && m.open) { m.open = false; m.querySelector('summary').focus(); } });
 })();
 (function () {
-// Simplify buttons
+function icon(el, name) { el.querySelector('use').setAttribute('href', '#i-' + name); }
+var calm = window.matchMedia('(prefers-reduced-motion: reduce)');
+// Technical and plain-language versions
 document.querySelectorAll('[data-simplify]').forEach(function (b) {
 b.addEventListener('click', function () {
-var on = b.closest('article, section').classList.toggle('simple');
-b.textContent = on ? 'Show technical version' : 'Simplify';
-b.setAttribute('aria-label', b.textContent + ': ' + b.dataset.simplify);
+var box = b.closest('article, section'), before = box.offsetHeight, on = box.classList.toggle('simple');
+b.setAttribute('aria-pressed', on);
+b.title = on ? 'Switch to the technical version' : 'Switch to plain language';
 showDeploy();
+var after = box.offsetHeight;
+if (calm.matches || !box.animate) return;
+if (after !== before) box.animate([{ height: before + 'px', overflow: 'hidden', boxSizing: 'border-box' }, { height: after + 'px', overflow: 'hidden', boxSizing: 'border-box' }], { duration: 260, easing: 'ease-out' });
+box.querySelectorAll(on ? '.p' : '.t').forEach(function (e) { e.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260 }); });
 });
 });
 
@@ -313,11 +384,15 @@ var fixed = false, fix = document.getElementById('fix'), line = document.getElem
 function showDeploy() {
 var plain = fix.closest('section').classList.contains('simple');
 var text = fixed ? (plain ? 'The release went out' : 'Deployment created') : (plain ? 'The release is stuck' : 'Deployment failed');
-if (status.textContent !== text) status.textContent = text;
+var label = status.querySelector('span');
+if (label.textContent !== text) label.textContent = text;
+icon(status, fixed ? 'circle-check' : 'circle-x');
 status.style.color = fixed ? '#0E3F34' : '#A3281A';
 line.style.marginLeft = fixed ? 'calc(4ch - 6px)' : 'calc(2ch - 6px)';
 line.style.background = fixed ? '#D4E33A' : '#F6D5CE';
-fix.textContent = fixed ? 'Break it again' : 'Fix the indent';
+icon(fix, fixed ? 'hammer' : 'indent-increase');
+fix.title = fixed ? 'Break it again' : 'Fix the indent';
+fix.setAttribute('aria-label', fix.title);
 }
 fix.addEventListener('click', function () { fixed = !fixed; showDeploy(); });
 
@@ -434,8 +509,8 @@ raf = requestAnimationFrame(tick);
 function play(on) {
 cancelAnimationFrame(raf);
 playing = on; last = 0;
-button.textContent = on ? 'Pause' : 'Play';
-button.setAttribute('aria-label', button.textContent + ' the tennis animation');
+icon(button, on ? 'player-pause' : 'player-play');
+button.setAttribute('aria-label', (on ? 'Pause' : 'Play') + ' the tennis animation');
 if (on) raf = requestAnimationFrame(tick); else draw();
 }
 button.addEventListener('click', function () { play(!playing); });
