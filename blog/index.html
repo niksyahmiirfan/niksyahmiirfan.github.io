@@ -16,7 +16,8 @@
 <style>
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:#FFFFFF;color:#12241F;font:400 18px/1.6 Archivo,system-ui,sans-serif}
+html{background:#0E3F34}
+body{margin:0;min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;background:#0E3F34;color:#12241F;font:400 18px/1.6 Archivo,system-ui,sans-serif}
 a{color:#0E3F34;text-underline-offset:4px;text-decoration-thickness:1px}
 a:hover{color:#1B6A57}
 :focus-visible{outline:3px solid #1B6A57;outline-offset:3px}
@@ -24,16 +25,16 @@ a:hover{color:#1B6A57}
 .in{max-width:1120px;margin:0 auto}
 .top{background:#0E3F34;color:#FFFFFF;padding:0 clamp(20px,6vw,80px)}
 .top :focus-visible{outline-color:#FFFFFF}
-.bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 32px;padding:24px 0}
+.bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 32px;padding:14px 0}
 .bar .name{color:#FFFFFF;text-decoration:none;padding:10px 0}
 .bar .name:hover{text-decoration:underline}
 .bar .name{font-weight:600}
-h1{margin:0;padding:64px 0 72px;max-width:900px;font-weight:600;font-stretch:118%;font-size:clamp(36px,5.4vw,68px);line-height:1.04;letter-spacing:-.03em;text-wrap:balance}
-h1.article{font-size:clamp(32px,4.4vw,54px);padding-bottom:20px}
-.top .date{padding-bottom:64px;color:#CFE0DA}
-main{padding:72px clamp(20px,6vw,80px) 104px}
+h1{margin:0;padding:clamp(24px,4.4vw,56px) 0 clamp(28px,4.4vw,56px);max-width:900px;font-weight:600;font-stretch:118%;font-size:clamp(36px,5.4vw,68px);line-height:1.04;letter-spacing:-.03em;text-wrap:balance}
+h1.article{font-size:clamp(32px,4.4vw,54px);padding-bottom:14px}
+.top .date{padding-bottom:clamp(28px,4.4vw,56px);color:#CFE0DA}
+main{flex:1;background:#FFFFFF;padding:clamp(36px,5vw,64px) clamp(20px,6vw,80px) clamp(56px,7vw,88px)}
 .list{list-style:none;margin:0;padding:0;max-width:820px}
-.list li{padding:0 0 40px;margin-bottom:40px;border-bottom:1px solid #C9D8D2}
+.list li{padding:0 0 28px;margin-bottom:28px;border-bottom:1px solid #C9D8D2}
 .list li:last-child{border:0;margin:0;padding:0}
 .date{display:block;color:#48615A;font-size:16px}
 .list h2{margin:4px 0 0;font-weight:600;font-stretch:110%;font-size:clamp(25px,3vw,32px);line-height:1.18;letter-spacing:-.02em}
@@ -51,32 +52,43 @@ main{padding:72px clamp(20px,6vw,80px) 104px}
 code{font:400 .88em "JetBrains Mono",ui-monospace,monospace;background:#EAF1EE;padding:.12em .35em;border-radius:3px}
 pre{background:#EAF1EE;border-radius:6px;padding:18px 20px;overflow-x:auto;line-height:1.6}
 pre code{background:none;padding:0;font-size:15px}
-.all{display:inline-block;margin-top:48px;font-weight:600}
+.all{display:inline-flex;align-items:center;gap:8px;margin-top:36px;font-weight:600}
+.i{width:24px;height:24px;flex:none;display:block;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 .menu{position:relative}
-.menu summary{display:flex;align-items:center;gap:12px;min-height:44px;font-weight:600;cursor:pointer;list-style:none;user-select:none}
+.menu summary{display:grid;place-items:center;width:44px;height:44px;margin-right:-10px;cursor:pointer;list-style:none;border-radius:6px}
 .menu summary::-webkit-details-marker{display:none}
-.bars{width:24px;height:12px;box-sizing:border-box;border:solid #D4E33A;border-width:3px 0;transition:height .15s}
-.menu[open] .bars{height:3px;border-width:3px 0 0}
-.menu nav{position:absolute;right:0;top:calc(100% + 8px);z-index:5;width:232px;box-sizing:border-box;padding:10px;background:#FFFFFF;border:1px solid #C9D8D2;border-radius:6px;display:flex;flex-direction:column}
-.menu nav a{padding:10px 14px;border-radius:3px;color:#12241F;font-size:19px;text-decoration:none}
+.menu summary .i{width:28px;height:28px}
+.menu .close,.menu[open] .open{display:none}
+.menu[open] .close{display:block}
+.menu nav{position:absolute;right:0;top:calc(100% + 6px);z-index:5;width:216px;box-sizing:border-box;padding:8px;background:#FFFFFF;border:1px solid #C9D8D2;border-radius:8px;display:flex;flex-direction:column}
+.menu nav a{display:flex;align-items:center;gap:14px;padding:10px 12px;border-radius:5px;color:#12241F;font-size:18px;text-decoration:none}
 .menu nav a:hover{background:#EAF1EE;color:#12241F}
-.menu nav .cta{margin-top:6px;background:#D4E33A;font-weight:600}
-.menu nav .cta:hover{background:#C4D42A}
-.menu summary:focus-visible{outline:3px solid #FFFFFF;outline-offset:3px}
+.menu nav .i{color:#1B6A57}
+.menu summary:focus-visible{outline:3px solid #FFFFFF;outline-offset:0}
 .menu nav a:focus-visible{outline-color:#1B6A57;outline-offset:-3px}
-@media (prefers-reduced-motion:reduce){.bars{transition:none}}
 </style>
 </head>
 <body>
+<!-- Icons: Tabler Icons, MIT License, https://tabler.io/icons -->
+<svg width="0" height="0" style="position: absolute" aria-hidden="true">
+<symbol id="i-arrow-left" viewBox="0 0 24 24"><path d="M5 12l14 0" /> <path d="M5 12l6 6" /> <path d="M5 12l6 -6" /></symbol>
+<symbol id="i-briefcase" viewBox="0 0 24 24"><path d="M3 9a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v9a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2l0 -9" /> <path d="M8 7v-2a2 2 0 0 1 2 -2h4a2 2 0 0 1 2 2v2" /> <path d="M12 12l0 .01" /> <path d="M3 13a20 20 0 0 0 18 0" /></symbol>
+<symbol id="i-mail" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2 -2h14a2 2 0 0 1 2 2v10a2 2 0 0 1 -2 2h-14a2 2 0 0 1 -2 -2v-10" /> <path d="M3 7l9 6l9 -6" /></symbol>
+<symbol id="i-menu-2" viewBox="0 0 24 24"><path d="M4 6l16 0" /> <path d="M4 12l16 0" /> <path d="M4 18l16 0" /></symbol>
+<symbol id="i-pencil" viewBox="0 0 24 24"><path d="M4 20h4l10.5 -10.5a2.828 2.828 0 1 0 -4 -4l-10.5 10.5v4" /> <path d="M13.5 6.5l4 4" /></symbol>
+<symbol id="i-stars" viewBox="0 0 24 24"><path d="M17.8 19.817l-2.172 1.138a.392 .392 0 0 1 -.568 -.41l.415 -2.411l-1.757 -1.707a.389 .389 0 0 1 .217 -.665l2.428 -.352l1.086 -2.193a.392 .392 0 0 1 .702 0l1.086 2.193l2.428 .352a.39 .39 0 0 1 .217 .665l-1.757 1.707l.414 2.41a.39 .39 0 0 1 -.567 .411l-2.172 -1.138" /> <path d="M6.2 19.817l-2.172 1.138a.392 .392 0 0 1 -.568 -.41l.415 -2.411l-1.757 -1.707a.389 .389 0 0 1 .217 -.665l2.428 -.352l1.086 -2.193a.392 .392 0 0 1 .702 0l1.086 2.193l2.428 .352a.39 .39 0 0 1 .217 .665l-1.757 1.707l.414 2.41a.39 .39 0 0 1 -.567 .411l-2.172 -1.138" /> <path d="M12 9.817l-2.172 1.138a.392 .392 0 0 1 -.568 -.41l.415 -2.411l-1.757 -1.707a.389 .389 0 0 1 .217 -.665l2.428 -.352l1.086 -2.193a.392 .392 0 0 1 .702 0l1.086 2.193l2.428 .352a.39 .39 0 0 1 .217 .665l-1.757 1.707l.414 2.41a.39 .39 0 0 1 -.567 .411l-2.172 -1.138" /></symbol>
+<symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6l-12 12" /> <path d="M6 6l12 12" /></symbol>
+</svg>
 <header class="top"><div class="in">
 <div class="bar"><a class="name" href="../">Nik Syahmi Irfan</a>
 <details class="menu">
-<summary>Menu<span class="bars" aria-hidden="true"></span></summary>
+<summary aria-label="Menu"><svg class="i open" aria-hidden="true"><use href="#i-menu-2"/></svg><svg class="i close" aria-hidden="true"><use href="#i-x"/></svg></summary>
 <nav aria-label="Main">
-<a href="../#work">Work</a>
-<a href="../#skills">Experience</a>
-<a href="./">Blog</a>
-<a class="cta" href="../#contact">Contact</a>
+<a href="../#work"><svg class="i" aria-hidden="true"><use href="#i-briefcase"/></svg>Work</a>
+<a href="../#skills"><svg class="i" aria-hidden="true"><use href="#i-stars"/></svg>Experience</a>
+<a href="./"><svg class="i" aria-hidden="true"><use href="#i-pencil"/></svg>Blog</a>
+<a href="../#contact"><svg class="i" aria-hidden="true"><use href="#i-mail"/></svg>Contact</a>
 </nav>
 </details></div>
 <div id="head"><h1>Thoughts and articles</h1></div>
@@ -97,7 +109,7 @@ function when(s) { var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || ''); return m &
 function make(tag, cls, text) { var e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
 function date(s) { var t = make('time', 'date', when(s)); t.dateTime = s || ''; return t; }
 function md(e, s) { e.innerHTML = marked.parse(s || ''); return e; }
-function all() { var a = make('a', 'all', 'All posts'); a.href = '#'; return a; }
+function all() { var a = make('a', 'all'); a.href = '#'; a.innerHTML = '<svg class="i" aria-hidden="true"><use href="#i-arrow-left"/></svg>All posts'; return a; }
 function list() {
 document.title = TITLE;
 head.replaceChildren(make('h1', '', 'Thoughts and articles'));
