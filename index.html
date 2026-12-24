@@ -38,9 +38,9 @@ button:focus-visible,a:focus-visible{outline:3px solid #1B6A57;outline-offset:3p
 .menu nav a:focus-visible{outline-color:#1B6A57;outline-offset:-3px}
 .court{flex:0 1 max(320px,33vw);max-width:420px;min-width:0;margin:0 auto}
 @media (max-width:967px){.court{flex-basis:min(100%,460px);max-width:460px}}
-:root{--gap:clamp(44px,6vw,76px)}
+:root{--gap:clamp(64px,7.6vw,100px)}
 .simple .t,article:not(.simple) .p,section:not(.simple) .p{display:none!important}
-.head{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;margin-bottom:18px}
+.head{display:flex;justify-content:space-between;align-items:flex-start;gap:20px;margin-bottom:20px}
 .head h2{min-width:0}
 .switch{flex:none;display:flex;padding:3px;min-height:44px;box-sizing:border-box;background:#EAF1EE;color:#48615A;border:0;border-radius:8px}
 .switch span{display:grid;place-items:center;width:40px;height:38px;border-radius:6px}
@@ -63,6 +63,14 @@ button:focus-visible,a:focus-visible{outline:3px solid #1B6A57;outline-offset:3p
 .links a:hover{background:#0E3F34;color:#FFFFFF}
 .facts p{display:flex;gap:14px;margin:0}
 .facts .i{color:#1B6A57}
+.lift{transition:transform .8s cubic-bezier(.2,.7,.2,1),box-shadow .8s ease}
+.lift.near,.lift:hover{transform:translateY(-5px);box-shadow:0 18px 30px -20px rgba(14,63,52,.45)}
+.dark .lift.near,.dark .lift:hover{box-shadow:0 18px 30px -18px rgba(0,0,0,.55)}
+.skill>.i,.out .i{transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+.skill.near>.i,.skill:hover>.i{transform:translateY(-3px) scale(1.08)}
+.near .out .i,.out:hover .i{transform:translate(2px,-2px)}
+.links a{transition:background .2s,color .2s}
+@media (prefers-reduced-motion:reduce){.lift,.skill>.i,.out .i{transition:none;transform:none!important}}
 .hint{display:flex;align-items:center;gap:10px}
 </style>
 </head>
@@ -113,7 +121,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #1B6A57;outline-offset:3p
 </nav>
 </details>
 </header>
-<section style="display: flex; flex-wrap: wrap; align-items: center; gap: 24px 32px; padding: clamp(20px, 4.4vw, 56px) 0 clamp(24px, 4.4vw, 56px)">
+<section style="display: flex; flex-wrap: wrap; align-items: center; gap: 24px 32px; padding: clamp(20px, 4.4vw, 56px) 0 clamp(36px, 5vw, 64px)">
 <div style="flex: 1 1 min(100%, 500px); min-width: 0">
 <h1 style="margin: 0; max-width: 1000px; font-weight: 600; font-stretch: 118%; font-size: clamp(36px, 5.9vw, 76px); line-height: 1.02; letter-spacing: -0.03em; text-wrap: balance">I engineer the manual work out of infrastructure.</h1>
 <p style="margin: clamp(18px, 2.4vw, 32px) 0 0; max-width: 640px; font-size: 21px; line-height: 1.5; color: #CFE0DA">Experienced software engineer in backend, data, and DevOps. Here are three of the systems I've built, and why they exist.</p>
@@ -163,7 +171,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #1B6A57;outline-offset:3p
 <main style="padding: 0 clamp(20px, 6vw, 80px)">
 <div id="work" style="max-width: 1120px; margin: 0 auto">
 
-<article style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 24px 72px; padding: var(--gap) 0">
+<article style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 30px 72px; padding: var(--gap) 0">
 <div style="flex: 1 1 340px; min-width: 0">
 <div class="head">
 <div style="display: grid; min-width: 0">
@@ -184,7 +192,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #1B6A57;outline-offset:3p
 </div>
 </div>
 </div>
-<div style="flex: 1 1 380px; min-width: 0; box-sizing: border-box; background: #EAF1EE; border-radius: 6px; padding: clamp(24px, 3.4vw, 44px) clamp(20px, 3.1vw, 40px); display: grid">
+<div class="lift" style="flex: 1 1 380px; min-width: 0; box-sizing: border-box; background: #EAF1EE; border-radius: 6px; padding: clamp(24px, 3.4vw, 44px) clamp(20px, 3.1vw, 40px); display: grid">
 <div class="t" style="grid-area: 1 / 1; display: flex; flex-direction: column">
 <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 16px; background: #FFFFFF; border: 1px solid #A9C2B9; border-radius: 4px; padding: 15px 18px"><span style="font-weight: 600">ServiceNow</span><span style="font-size: 16px; color: #48615A">Request comes in</span></div>
 <div style="width: 2px; height: 24px; background: #0E3F34; margin-left: 32px"></div>
@@ -206,8 +214,8 @@ button:focus-visible,a:focus-visible{outline:3px solid #1B6A57;outline-offset:3p
 </div>
 </article>
 
-<article style="display: flex; flex-wrap: wrap-reverse; align-items: flex-end; gap: 24px 72px; padding: 0 0 var(--gap)">
-<div role="img" aria-label="Ten people used to triage CI failures. Now three do." style="flex: 1 1 380px; min-width: 0; box-sizing: border-box; background: #EAF1EE; border-radius: 6px; padding: clamp(28px, 4vw, 52px) clamp(20px, 3.1vw, 40px); display: flex; flex-direction: column; gap: 36px">
+<article style="display: flex; flex-wrap: wrap-reverse; align-items: flex-end; gap: 30px 72px; padding: 0 0 var(--gap)">
+<div class="lift" role="img" aria-label="Ten people used to triage CI failures. Now three do." style="flex: 1 1 380px; min-width: 0; box-sizing: border-box; background: #EAF1EE; border-radius: 6px; padding: clamp(28px, 4vw, 52px) clamp(20px, 3.1vw, 40px); display: flex; flex-direction: column; gap: 36px">
 <div><div style="display: grid; grid-template-columns: repeat(10, minmax(0, 28px)); gap: clamp(5px, 0.8vw, 10px)">
 <span style="aspect-ratio: 1; border-radius: 50%; background: #0E3F34"></span><span style="aspect-ratio: 1; border-radius: 50%; background: #0E3F34"></span><span style="aspect-ratio: 1; border-radius: 50%; background: #0E3F34"></span><span style="aspect-ratio: 1; border-radius: 50%; background: #0E3F34"></span><span style="aspect-ratio: 1; border-radius: 50%; background: #0E3F34"></span><span style="aspect-ratio: 1; border-radius: 50%; background: #0E3F34"></span><span style="aspect-ratio: 1; border-radius: 50%; background: #0E3F34"></span><span style="aspect-ratio: 1; border-radius: 50%; background: #0E3F34"></span><span style="aspect-ratio: 1; border-radius: 50%; background: #0E3F34"></span><span style="aspect-ratio: 1; border-radius: 50%; background: #0E3F34"></span>
 </div><div style="margin-top: 12px; color: #48615A">Before: ten people</div></div>
@@ -238,7 +246,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #1B6A57;outline-offset:3p
 </div>
 </article>
 
-<article style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 24px 72px; padding: 0 0 var(--gap)">
+<article style="display: flex; flex-wrap: wrap; align-items: flex-start; gap: 30px 72px; padding: 0 0 var(--gap)">
 <div style="flex: 1 1 340px; min-width: 0">
 <div class="head">
 <h2 style="margin: 0; font-weight: 600; font-stretch: 110%; font-size: clamp(25px, 3vw, 36px); line-height: 1.12; letter-spacing: -0.02em">Failures that explain themselves</h2>
@@ -256,7 +264,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #1B6A57;outline-offset:3p
 </div>
 </div>
 </div>
-<div style="flex: 1 1 380px; min-width: 0; box-sizing: border-box; background: #EAF1EE; border-radius: 6px; padding: clamp(24px, 3.4vw, 44px) clamp(20px, 3.1vw, 40px); display: grid">
+<div class="lift" style="flex: 1 1 380px; min-width: 0; box-sizing: border-box; background: #EAF1EE; border-radius: 6px; padding: clamp(24px, 3.4vw, 44px) clamp(20px, 3.1vw, 40px); display: grid">
 <div class="t" style="grid-area: 1 / 1; display: flex; flex-direction: column">
 <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px">
 <div style="background: #FFFFFF; border: 1px solid #A9C2B9; border-radius: 4px; padding: 15px 18px; font-weight: 600">Temporal workflow logs</div>
@@ -296,7 +304,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #1B6A57;outline-offset:3p
 </div>
 </div>
 </div>
-<div style="flex: 1 1 380px; min-width: 0; box-sizing: border-box; background: #FFFFFF; color: #12241F; border-radius: 6px; padding: 28px clamp(20px, 2.6vw, 32px)">
+<div class="lift" style="flex: 1 1 380px; min-width: 0; box-sizing: border-box; background: #FFFFFF; color: #12241F; border-radius: 6px; padding: 28px clamp(20px, 2.6vw, 32px)">
 <div style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 16px; line-height: 1.7; white-space: pre; overflow-x: auto">spec:
   containers:
   - name: api
@@ -311,18 +319,18 @@ button:focus-visible,a:focus-visible{outline:3px solid #1B6A57;outline-offset:3p
 
 <section id="skills" style="padding: var(--gap) clamp(20px, 6vw, 80px)">
 <div style="max-width: 1120px; margin: 0 auto">
-<div style="display: flex; justify-content: space-between; align-items: center; gap: 20px; margin-bottom: 28px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 20px; margin-bottom: 32px">
 <h2 style="margin: 0; font-weight: 600; font-stretch: 110%; font-size: clamp(25px, 3vw, 36px); line-height: 1.12; letter-spacing: -0.02em">What I bring to a team</h2>
 <button type="button" class="switch" data-simplify="experience" aria-pressed="false" aria-label="Plain-language version: experience" title="Switch to plain language"><span class="code"><svg class="i" aria-hidden="true"><use href="#i-code"/></svg></span><span class="chat"><svg class="i" aria-hidden="true"><use href="#i-message-circle"/></svg></span></button>
 </div>
 <div style="display: grid">
-<div class="t" style="grid-area: 1 / 1; min-width: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 24px 72px; align-content: start">
+<div class="t" style="grid-area: 1 / 1; min-width: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 32px 72px; align-content: start">
 <div class="skill"><svg class="i" aria-hidden="true"><use href="#i-server-2"/></svg><div><h3 style="margin: 0 0 6px; font-size: 21px; font-weight: 600">Backend and data services</h3><p style="margin: 0">Python and FastAPI microservices processing 50K+ records per run, with API latency cut by 20 to 30%.</p></div></div>
 <div class="skill"><svg class="i" aria-hidden="true"><use href="#i-repeat"/></svg><div><h3 style="margin: 0 0 6px; font-size: 21px; font-weight: 600">Workflow automation</h3><p style="margin: 0">Temporal workflows with 99%+ success, and 60 to 80% less manual operational work.</p></div></div>
 <div class="skill"><svg class="i" aria-hidden="true"><use href="#i-activity-heartbeat"/></svg><div><h3 style="margin: 0 0 6px; font-size: 21px; font-weight: 600">Observability</h3><p style="margin: 0">End-to-end Dynatrace monitoring that took incident detection from hours to minutes.</p></div></div>
 <div class="skill"><svg class="i" aria-hidden="true"><use href="#i-rocket"/></svg><div><h3 style="margin: 0 0 6px; font-size: 21px; font-weight: 600">Delivery and security</h3><p style="margin: 0">Zero-downtime releases on Kubernetes with GitLab CI/CD, and Snyk built into the development workflow.</p></div></div>
 </div>
-<div class="p" style="grid-area: 1 / 1; min-width: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 24px 72px; align-content: start">
+<div class="p" style="grid-area: 1 / 1; min-width: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 32px 72px; align-content: start">
 <div class="skill"><svg class="i" aria-hidden="true"><use href="#i-server-2"/></svg><div><h3 style="margin: 0 0 6px; font-size: 21px; font-weight: 600">The parts you don't see</h3><p style="margin: 0">I build the software behind the scenes that other software relies on, and I make it faster.</p></div></div>
 <div class="skill"><svg class="i" aria-hidden="true"><use href="#i-repeat"/></svg><div><h3 style="margin: 0 0 6px; font-size: 21px; font-weight: 600">Jobs that run themselves</h3><p style="margin: 0">Long, multi-step tasks succeed more than 99% of the time, with far less work by hand.</p></div></div>
 <div class="skill"><svg class="i" aria-hidden="true"><use href="#i-activity-heartbeat"/></svg><div><h3 style="margin: 0 0 6px; font-size: 21px; font-weight: 600">Early warnings</h3><p style="margin: 0">Problems that used to take hours to notice now show up within minutes.</p></div></div>
@@ -335,10 +343,10 @@ button:focus-visible,a:focus-visible{outline:3px solid #1B6A57;outline-offset:3p
 <section style="background: #EAF1EE; padding: var(--gap) clamp(20px, 6vw, 80px)">
 <div style="max-width: 1120px; margin: 0 auto">
 <h2 style="margin: 0 0 24px; font-weight: 600; font-stretch: 110%; font-size: clamp(25px, 3vw, 36px); line-height: 1.12; letter-spacing: -0.02em">Side projects</h2>
-<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 24px 56px">
-<div><h3 style="margin: 0 0 6px; font-size: 21px; font-weight: 600"><a href="https://gajibersih.yominaa.workers.dev/" class="out">GajiBersih<svg class="i" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></h3><p style="margin: 0">Works out your take-home pay in Malaysia after statutory deductions and income tax.</p></div>
-<div><h3 style="margin: 0 0 6px; font-size: 21px; font-weight: 600"><a href="https://github.com/niksyahmiirfan/TweetPeace" class="out">TweetPeace<svg class="i" aria-hidden="true"><use href="#i-brand-github"/></svg></a></h3><p style="margin: 0">Finds cyberbullying in tweets, sorts it into categories, and rates how harmful it is.</p></div>
-<div><h3 style="margin: 0 0 6px; font-size: 21px; font-weight: 600">BookTrack</h3><p style="margin: 0">Keeps a book collection, its details, and reading status in one place.</p></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 32px 56px">
+<div class="project"><h3 style="margin: 0 0 6px; font-size: 21px; font-weight: 600"><a href="https://gajibersih.yominaa.workers.dev/" class="out">GajiBersih<svg class="i" aria-hidden="true"><use href="#i-arrow-up-right"/></svg></a></h3><p style="margin: 0">Works out your take-home pay in Malaysia after statutory deductions and income tax.</p></div>
+<div class="project"><h3 style="margin: 0 0 6px; font-size: 21px; font-weight: 600"><a href="https://github.com/niksyahmiirfan/TweetPeace" class="out">TweetPeace<svg class="i" aria-hidden="true"><use href="#i-brand-github"/></svg></a></h3><p style="margin: 0">Finds cyberbullying in tweets, sorts it into categories, and rates how harmful it is.</p></div>
+<div class="project"><h3 style="margin: 0 0 6px; font-size: 21px; font-weight: 600">BookTrack</h3><p style="margin: 0">Keeps a book collection, its details, and reading status in one place.</p></div>
 </div>
 </div>
 </section>
@@ -378,6 +386,14 @@ if (after !== before) box.animate([{ height: before + 'px', overflow: 'hidden', 
 box.querySelectorAll(on ? '.p' : '.t').forEach(function (e) { e.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 260 }); });
 });
 });
+
+// Panels lift slightly as they pass the middle of the screen
+if (window.IntersectionObserver) {
+var middle = new IntersectionObserver(function (list) {
+list.forEach(function (e) { e.target.classList.toggle('near', e.isIntersecting); });
+}, { rootMargin: '-38% 0px -38% 0px' });
+document.querySelectorAll('.lift, .skill, .project').forEach(function (e) { middle.observe(e); });
+}
 
 // The indentation bug
 var fixed = false, fix = document.getElementById('fix'), line = document.getElementById('line'), status = document.getElementById('status');
