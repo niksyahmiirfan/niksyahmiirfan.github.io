@@ -24,12 +24,10 @@ a:hover{color:#1B6A57}
 .in{max-width:1120px;margin:0 auto}
 .top{background:#0E3F34;color:#FFFFFF;padding:0 clamp(20px,6vw,80px)}
 .top :focus-visible{outline-color:#FFFFFF}
-.bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 32px;padding:26px 0}
-.bar a{color:#FFFFFF;text-decoration:none;padding:10px 0}
-.bar a:hover{text-decoration:underline}
-.bar nav{display:flex;flex-wrap:wrap;align-items:center;gap:4px 22px}
+.bar{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 32px;padding:24px 0}
+.bar .name{color:#FFFFFF;text-decoration:none;padding:10px 0}
+.bar .name:hover{text-decoration:underline}
 .bar .name{font-weight:600}
-.bar .cta{padding:10px 16px;background:#D4E33A;color:#12241F;font-weight:600;border-radius:3px}
 h1{margin:0;padding:64px 0 72px;max-width:900px;font-weight:600;font-stretch:118%;font-size:clamp(36px,5.4vw,68px);line-height:1.04;letter-spacing:-.03em;text-wrap:balance}
 h1.article{font-size:clamp(32px,4.4vw,54px);padding-bottom:20px}
 .top .date{padding-bottom:64px;color:#CFE0DA}
@@ -54,17 +52,44 @@ code{font:400 .88em "JetBrains Mono",ui-monospace,monospace;background:#EAF1EE;p
 pre{background:#EAF1EE;border-radius:6px;padding:18px 20px;overflow-x:auto;line-height:1.6}
 pre code{background:none;padding:0;font-size:15px}
 .all{display:inline-block;margin-top:48px;font-weight:600}
+.menu{position:relative}
+.menu summary{display:flex;align-items:center;gap:12px;min-height:44px;font-weight:600;cursor:pointer;list-style:none;user-select:none}
+.menu summary::-webkit-details-marker{display:none}
+.bars{width:24px;height:12px;box-sizing:border-box;border:solid #D4E33A;border-width:3px 0;transition:height .15s}
+.menu[open] .bars{height:3px;border-width:3px 0 0}
+.menu nav{position:absolute;right:0;top:calc(100% + 8px);z-index:5;width:232px;box-sizing:border-box;padding:10px;background:#FFFFFF;border:1px solid #C9D8D2;border-radius:6px;display:flex;flex-direction:column}
+.menu nav a{padding:10px 14px;border-radius:3px;color:#12241F;font-size:19px;text-decoration:none}
+.menu nav a:hover{background:#EAF1EE;color:#12241F}
+.menu nav .cta{margin-top:6px;background:#D4E33A;font-weight:600}
+.menu nav .cta:hover{background:#C4D42A}
+.menu summary:focus-visible{outline:3px solid #FFFFFF;outline-offset:3px}
+.menu nav a:focus-visible{outline-color:#1B6A57;outline-offset:-3px}
+@media (prefers-reduced-motion:reduce){.bars{transition:none}}
 </style>
 </head>
 <body>
 <header class="top"><div class="in">
 <div class="bar"><a class="name" href="../">Nik Syahmi Irfan</a>
-<nav><a href="../#work">Work</a><a href="../#skills">Experience</a><a href="./" aria-current="page">Blog</a><a class="cta" href="../#contact">Contact</a></nav></div>
+<details class="menu">
+<summary>Menu<span class="bars" aria-hidden="true"></span></summary>
+<nav aria-label="Main">
+<a href="../#work">Work</a>
+<a href="../#skills">Experience</a>
+<a href="./">Blog</a>
+<a class="cta" href="../#contact">Contact</a>
+</nav>
+</details></div>
 <div id="head"><h1>Thoughts and articles</h1></div>
 </div></header>
 <main><div class="in" id="view" tabindex="-1"></div></main>
 <script src="marked.umd.js"></script>
 <script>
+(function () {
+var m = document.querySelector('.menu');
+m.addEventListener('click', function (e) { if (e.target.closest('a')) m.open = false; });
+document.addEventListener('click', function (e) { if (!m.contains(e.target)) m.open = false; });
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && m.open) { m.open = false; m.querySelector('summary').focus(); } });
+})();
 (function () {
 var view = document.getElementById('view'), head = document.getElementById('head'), posts = [], TITLE = 'Blog, Nik Syahmi Irfan';
 var months = ['January','February','March','April','May','June','July','August','September','October','November','December'];
