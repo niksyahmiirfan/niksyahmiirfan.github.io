@@ -23,6 +23,21 @@ button{font:inherit;font-weight:600;cursor:pointer}
 button:focus-visible,a:focus-visible{outline:3px solid #1B6A57;outline-offset:3px}
 [style*="#0E3F34; color: #FFFFFF"] :is(a,button):focus-visible{outline-color:#FFFFFF}
 @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+.menu{position:relative}
+.menu summary{display:flex;align-items:center;gap:12px;min-height:44px;font-weight:600;cursor:pointer;list-style:none;user-select:none}
+.menu summary::-webkit-details-marker{display:none}
+.bars{width:24px;height:12px;box-sizing:border-box;border:solid #D4E33A;border-width:3px 0;transition:height .15s}
+.menu[open] .bars{height:3px;border-width:3px 0 0}
+.menu nav{position:absolute;right:0;top:calc(100% + 8px);z-index:5;width:232px;box-sizing:border-box;padding:10px;background:#FFFFFF;border:1px solid #C9D8D2;border-radius:6px;display:flex;flex-direction:column}
+.menu nav a{padding:10px 14px;border-radius:3px;color:#12241F;font-size:19px;text-decoration:none}
+.menu nav a:hover{background:#EAF1EE;color:#12241F}
+.menu nav .cta{margin-top:6px;background:#D4E33A;font-weight:600}
+.menu nav .cta:hover{background:#C4D42A}
+.menu summary:focus-visible{outline:3px solid #FFFFFF;outline-offset:3px}
+.menu nav a:focus-visible{outline-color:#1B6A57;outline-offset:-3px}
+.court{flex:0 1 max(320px,33vw);max-width:420px;min-width:0;margin:0 auto}
+@media (max-width:967px){.court{flex-basis:min(100%,460px);max-width:460px}}
+@media (prefers-reduced-motion:reduce){.bars{transition:none}}
 </style>
 </head>
 <body>
@@ -30,14 +45,17 @@ button:focus-visible,a:focus-visible{outline:3px solid #1B6A57;outline-offset:3p
 
 <div style="background: #0E3F34; color: #FFFFFF; padding: 0 clamp(20px, 6vw, 80px)">
 <div style="max-width: 1120px; margin: 0 auto">
-<header style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 32px; padding: 26px 0">
+<header style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 32px; padding: 24px 0">
 <div style="font-weight: 600">Nik Syahmi Irfan</div>
-<nav style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 22px">
-<a href="#work" style="padding: 10px 0; color: #FFFFFF; text-decoration: none">Work</a>
-<a href="#skills" style="padding: 10px 0; color: #FFFFFF; text-decoration: none">Experience</a>
-<a href="blog/" style="padding: 10px 0; color: #FFFFFF; text-decoration: none">Blog</a>
-<a href="#contact" style="padding: 10px 16px; background: #D4E33A; color: #12241F; font-weight: 600; text-decoration: none; border-radius: 3px">Contact</a>
+<details class="menu">
+<summary>Menu<span class="bars" aria-hidden="true"></span></summary>
+<nav aria-label="Main">
+<a href="#work">Work</a>
+<a href="#skills">Experience</a>
+<a href="blog/">Blog</a>
+<a class="cta" href="#contact">Contact</a>
 </nav>
+</details>
 </header>
 <section style="display: flex; flex-wrap: wrap; align-items: center; gap: 48px 32px; padding: 56px 0 72px">
 <div style="flex: 1 1 min(100%, 500px); min-width: 0">
@@ -45,7 +63,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #1B6A57;outline-offset:3p
 <p style="margin: 32px 0 0; max-width: 640px; font-size: 21px; line-height: 1.5; color: #CFE0DA">Experienced software engineer in backend, data, and DevOps. Here are three of the systems I've built, and why they exist.</p>
 <p style="margin: 20px 0 0; max-width: 640px; color: #CFE0DA">Too many buzzwords? Press Simplify on any section.</p>
 </div>
-<div style="flex: 0 1 max(320px, 33vw); max-width: 420px; min-width: 0">
+<div class="court">
 <svg id="court" style="display: block; width: 100%; height: auto; overflow: visible" viewBox="14 28 452 362" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Animated tennis point. The near player's first serve hits the net. The second serve goes in, and they win the rally.">
 <path d="M25.0 365.2L127.7 114.4L352.3 114.4L455.0 365.2Z" fill="#1F6352"></path>
 <g fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M25.0 365.2L127.7 114.4L352.3 114.4L455.0 365.2Z"></path><path d="M78.7 365.2L155.7 114.4M401.3 365.2L324.3 114.4"></path><path d="M106.8 273.7L373.2 273.7M145.3 148.3L334.7 148.3M240.0 273.7L240.0 148.3"></path><path d="M240.0 365.2L240.0 356.2M240.0 114.4L240.0 117.7"></path></g>
@@ -77,7 +95,7 @@ button:focus-visible,a:focus-visible{outline:3px solid #1B6A57;outline-offset:3p
 <path data-k="near-armR" stroke="#EDB88F" stroke-width="6" d="M11 -73.7L25 -65.7L38 -60.7"></path><path data-k="near-band" stroke="#D4E33A" stroke-width="7" stroke-linecap="butt" d="M33.1 -62.6L35.4 -61.7"></path><path data-k="near-sleeveR" stroke="#FFFFFF" stroke-width="9" d="M11 -73.7L20.2 -68.4"></path></g>
 </g>
 </svg>
-<div style="display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: 6px; min-height: 46px">
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: 6px; padding: 0 2%; min-height: 46px">
 <div style="display: flex; align-items: center; gap: 10px; font-weight: 600"><span style="width: 12px; height: 12px; border-radius: 50%; background: #D4E33A" id="rally-dot"></span><span id="rally-text">Retry is in</span></div>
 <button type="button" id="rally" aria-label="Play the tennis animation" style="min-height: 44px; padding: 0 14px; background: transparent; color: #FFFFFF; border: 0; text-decoration: underline; text-underline-offset: 4px">Play</button>
 </div>
@@ -273,6 +291,12 @@ button:focus-visible,a:focus-visible{outline:3px solid #1B6A57;outline-offset:3p
 </footer>
 </div>
 <script>
+(function () {
+var m = document.querySelector('.menu');
+m.addEventListener('click', function (e) { if (e.target.closest('a')) m.open = false; });
+document.addEventListener('click', function (e) { if (!m.contains(e.target)) m.open = false; });
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && m.open) { m.open = false; m.querySelector('summary').focus(); } });
+})();
 (function () {
 // Simplify buttons
 document.querySelectorAll('[data-simplify]').forEach(function (b) {
