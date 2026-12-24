@@ -3,254 +3,423 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Nik Syahmi Irfan</title>
-<meta name="description" content="Nik Syahmi Irfan, software engineer at Dell Technologies, in five episodes.">
+<title>Nik Syahmi Irfan, software engineer</title>
+<meta name="description" content="Experienced software engineer in backend, data, and DevOps. I engineer the manual work out of infrastructure.">
+<meta property="og:title" content="Nik Syahmi Irfan, software engineer">
+<meta property="og:description" content="Experienced software engineer in backend, data, and DevOps. I engineer the manual work out of infrastructure.">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#0E3F34">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15' fill='%23D4E33A'/%3E%3Cpath d='M6 5c6 6 6 16 0 22M26 5c-6 6-6 16 0 22' fill='none' stroke='%23fff' stroke-width='2.5'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&family=Gowun+Dodum&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..700&amp;family=JetBrains+Mono&amp;display=swap" rel="stylesheet">
 <style>
-:root{--court:#E3ECF2;--ink:#16294D;--soft:#465877;--line:#B4C4D3;--panel:#F4F8FB;--fault:#B92C1A;--in:#1B6A4E;--ball:#D4E33A;--gutter:96px;--x:44px}
-*{box-sizing:border-box}
+:root{--tech:visible;--plain:hidden}
+.simple{--tech:hidden;--plain:visible}
+body{margin:0}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--court);color:var(--ink);font:400 18px/1.65 "Gowun Dodum",system-ui,sans-serif;position:relative;overflow-x:hidden}
-#thread{position:absolute;top:0;left:0;pointer-events:none;z-index:0}
-.wrap{position:relative;z-index:1;max-width:740px;margin:0 auto;padding:0 28px 0 var(--gutter)}
-h1,h2,h3,p{margin:0}
-a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}
-a:hover{text-decoration-thickness:2px}
-:focus-visible{outline:3px solid var(--ink);outline-offset:3px;border-radius:2px}
-.hero{min-height:100vh;min-height:100svh;display:flex;flex-direction:column;justify-content:center;padding:64px 0}
-.name{font-size:18px;color:var(--soft);margin-bottom:28px}
-h1{font:400 clamp(44px,8.4vw,76px)/1.12 "Gowun Batang",Georgia,serif;letter-spacing:-.015em}
-.sub{font:400 clamp(21px,3vw,26px)/1.45 "Gowun Batang",Georgia,serif;margin-top:28px;max-width:26em}
-.cue{margin-top:56px;color:var(--soft)}
-.ep{padding:15vh 0}
-.ep header{margin-bottom:28px}
-.num{color:var(--soft)}
-h2{font:400 clamp(36px,6vw,54px)/1.15 "Gowun Batang",Georgia,serif;letter-spacing:-.01em;margin:4px 0 6px}
-.when{color:var(--soft);font-size:16px}
-.ep p{max-width:33em}
-.ep p+p{margin-top:18px}
-.go{display:inline-block;margin-top:18px}
-.manifest{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:18px 20px;margin:32px 0 28px;font:400 14px/1.7 "JetBrains Mono",ui-monospace,monospace}
-.manifest pre{margin:0;font:inherit;white-space:pre}
-#img{display:block;padding-left:6ch;color:var(--fault);transition:padding-left .45s cubic-bezier(.3,1.5,.5,1),color .3s}
-.fixed #img{padding-left:8ch;color:inherit}
-#out{margin:14px 0 0;padding-top:12px;border-top:1px solid var(--line);color:var(--fault);font-size:13px;overflow-wrap:anywhere;min-height:3.4em}
-.fixed #out{color:var(--in)}
-.btn{font:inherit;font-size:16px;color:var(--panel);background:var(--ink);border:0;border-radius:4px;padding:8px 16px;margin-top:14px;cursor:pointer}
-.btn:hover{background:#26406F}
-.measure{margin:32px 0 8px;max-width:33em}
-.track{height:14px;background:var(--ink);width:100%;transition:width 1.4s cubic-bezier(.6,0,.2,1)}
-.seen .track{width:7%}
-.ends{display:flex;justify-content:space-between;font-size:16px;color:var(--soft);margin-top:6px}
-.people{display:flex;gap:12px;margin:32px 0 10px;flex-wrap:wrap}
-.people i{width:20px;height:20px;border-radius:50%;background:var(--ink);border:2px solid var(--ink);transition:background .4s}
-.people i.left{background:transparent;border-color:var(--line)}
-.cap{color:var(--soft);font-size:16px}
-.off{display:flex;gap:clamp(20px,5vw,44px);margin:36px 0 0;flex-wrap:wrap;padding:0;list-style:none}
-.off li{width:84px;text-align:center;font-size:15px;color:var(--soft)}
-.off svg{display:block;width:56px;height:56px;margin:0 auto 8px}
-.js-drift .off svg{opacity:0;transform:scale(.5);transition:opacity .35s,transform .45s cubic-bezier(.3,1.6,.5,1)}
-.js-drift .landed svg{opacity:1;transform:none}
-.floater{position:fixed;top:0;left:0;width:18px;height:18px;margin:-9px 0 0 -9px;border-radius:50%;background:var(--ink);pointer-events:none;z-index:2;display:none}
-.tbc{padding:18vh 0 10vh}
-.tbc h2{font-size:clamp(44px,8vw,72px)}
-.tbc p{margin-top:18px;font-size:20px}
-footer{padding:0 0 72px;color:var(--soft);font-size:15px;line-height:1.7}
-footer h3{font:400 15px/1.6 "Gowun Dodum",sans-serif;color:var(--ink);margin-top:20px}
-@media (max-width:640px){:root{--gutter:58px;--x:24px}.floater{width:10px;height:10px;margin:-5px 0 0 -5px}.off{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.off li{width:auto;font-size:14px;line-height:1.3}.off svg{width:44px;height:44px}body{font-size:17px}.wrap{padding-right:22px}.manifest{font-size:12px;padding:14px}.manifest pre{overflow-x:auto}.ep{padding:11vh 0}}
-@media (prefers-reduced-motion:reduce){#img,.track,.people i,.js-drift .off svg{transition:none}}
+a{color:#0E3F34;text-underline-offset:4px;text-decoration-thickness:1px}a:hover{color:#1B6A57}
+button{font:inherit;font-weight:600;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid #1B6A57;outline-offset:3px}
+[style*="#0E3F34; color: #FFFFFF"] :is(a,button):focus-visible{outline-color:#FFFFFF}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
 </style>
 </head>
 <body>
-<svg id="thread" aria-hidden="true"></svg>
-<div class="wrap">
-<main>
-<section class="hero">
-<p class="name">Nik Syahmi Irfan</p>
-<h1>I love building things, and breaking them.</h1>
-<p class="sub">These days I break them so nobody else loses a night to it.</p>
-<p class="cue">A software engineer at Dell Technologies, in five episodes.</p>
-</section>
+<div style="box-sizing: border-box; background: #FFFFFF; color: #12241F; font-family: Archivo, system-ui, sans-serif; font-size: 18px; line-height: 1.55">
 
-<section class="ep" data-node>
-<header><p class="num">Episode 1</p><h2>A question about people</h2><p class="when">2020 to 2024</p></header>
-<p>I studied software engineering at Universiti Putra Malaysia and graduated with a CGPA of 3.83. For my final-year project I asked whether a model could spot cyberbullying aimed at teenagers on X.</p>
-<p>The result was TweetPeace, a web app that finds cyberbullying in tweets, sorts it into categories, and rates how harmful it is.</p>
-<a class="go" href="https://github.com/nikumaruku/TweetPeace">See TweetPeace on GitHub</a>
+<div style="background: #0E3F34; color: #FFFFFF; padding: 0 clamp(20px, 6vw, 80px)">
+<div style="max-width: 1120px; margin: 0 auto">
+<header style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px 32px; padding: 26px 0">
+<div style="font-weight: 600">Nik Syahmi Irfan</div>
+<nav style="display: flex; flex-wrap: wrap; align-items: center; gap: 4px 22px">
+<a href="#work" style="padding: 10px 0; color: #FFFFFF; text-decoration: none">Work</a>
+<a href="#skills" style="padding: 10px 0; color: #FFFFFF; text-decoration: none">Experience</a>
+<a href="blog/" style="padding: 10px 0; color: #FFFFFF; text-decoration: none">Blog</a>
+<a href="#contact" style="padding: 10px 16px; background: #D4E33A; color: #12241F; font-weight: 600; text-decoration: none; border-radius: 3px">Contact</a>
+</nav>
+</header>
+<section style="display: flex; flex-wrap: wrap; align-items: center; gap: 48px 32px; padding: 56px 0 72px">
+<div style="flex: 1 1 min(100%, 600px); min-width: 0">
+<h1 style="margin: 0; max-width: 1000px; font-weight: 600; font-stretch: 118%; font-size: clamp(36px, 6vw, 78px); line-height: 1.02; letter-spacing: -0.03em; text-wrap: balance">I engineer the manual work out of infrastructure.</h1>
+<p style="margin: 32px 0 0; max-width: 640px; font-size: 21px; line-height: 1.5; color: #CFE0DA">Experienced software engineer in backend, data, and DevOps. Here are three of the systems I've built, and why they exist.</p>
+<p style="margin: 20px 0 0; max-width: 640px; color: #CFE0DA">Too many buzzwords? Press Simplify on any section.</p>
+</div>
+<div style="flex: 0 1 max(320px, 33vw); max-width: 420px; min-width: 0">
+<svg id="court" style="display: block; width: 100%; height: auto; overflow: visible" viewBox="14 28 452 362" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Animated tennis point. The near player's first serve hits the net. The second serve goes in, and they win the rally.">
+<path d="M25.0 365.2L127.7 114.4L352.3 114.4L455.0 365.2Z" fill="#1F6352"></path>
+<g fill="none" stroke="#FFFFFF" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"><path d="M25.0 365.2L127.7 114.4L352.3 114.4L455.0 365.2Z"></path><path d="M78.7 365.2L155.7 114.4M401.3 365.2L324.3 114.4"></path><path d="M106.8 273.7L373.2 273.7M145.3 148.3L334.7 148.3M240.0 273.7L240.0 148.3"></path><path d="M240.0 365.2L240.0 356.2M240.0 114.4L240.0 117.7"></path></g>
+<ellipse data-k="far-shadow" rx="22" ry="5.500" fill="#06231C" opacity=".4" transform="translate(219.7 109.9) scale(0.638)"></ellipse>
+<ellipse data-k="ballShadow" rx="6" ry="2.200" fill="#06231C" opacity="0.35" transform="translate(229 371.3) scale(1.017)"></ellipse>
+<g data-k="far" fill="none" stroke-linecap="round" stroke-linejoin="round" transform="translate(219.7 109.9) scale(-0.638 0.638)">
+<path data-k="far-legL" stroke="#B97A53" stroke-width="7.5" d="M-5 -44.3L-15.2 -24.9L-12.8 -3"></path><path data-k="far-sockL" stroke="#FFFFFF" stroke-width="7" d="M-13.6 -10.4L-12.8 -3"></path><path data-k="far-shoeL" stroke="#FFFFFF" stroke-width="7.5" d="M-11.8 -1.5L-16.8 -1.5"></path><path data-k="far-shortL" stroke="#12241F" stroke-width="12.5" d="M-5 -44.3L-12.4 -30.3"></path><path data-k="far-legR" stroke="#B97A53" stroke-width="7.5" d="M5 -44.3L16.4 -25.5L12.8 -3.8"></path><path data-k="far-sockR" stroke="#FFFFFF" stroke-width="7" d="M14 -11.2L12.8 -3.8"></path><path data-k="far-shoeR" stroke="#FFFFFF" stroke-width="7.5" d="M11.8 -2.3L16.8 -2.3"></path><path data-k="far-shortR" stroke="#12241F" stroke-width="12.5" d="M5 -44.3L13.2 -30.8"></path>
+<g data-k="far-back" opacity="0"><g data-k="far-racket2" transform="translate(15.4 -50.6) rotate(-50)"><path d="M-4 0H15" stroke="#12241F" stroke-width="4"></path><path d="M13 0L18 -4M13 0L18 4" stroke="#FFFFFF" stroke-width="2.4"></path><ellipse cx="28" cy="0" rx="12" ry="9.5" fill="#FFFFFF" fill-opacity=".16" stroke="#FFFFFF" stroke-width="2.8"></ellipse><path d="M20 -6V6M24 -8V8M28 -9V9M32 -8V8M36 -6V6M17 -3H39M17 1H39M18 5H38" stroke="#FFFFFF" stroke-width=".6" opacity=".7"></path></g>
+<path data-k="far-armR2" stroke="#B97A53" stroke-width="6" d="M9.4 -74.6L17.4 -61.6L15.4 -50.6"></path><path data-k="far-band2" stroke="#FFFFFF" stroke-width="7" stroke-linecap="butt" d="M16.2 -54.8L15.8 -52.8"></path><path data-k="far-sleeveR2" stroke="#FF9C86" stroke-width="9" d="M9.4 -74.6L14.7 -66"></path></g>
+<path data-k="far-body" fill="#FF9C86" stroke="#FF9C86" stroke-width="8" d="M-10.6 -74.6L9.4 -74.6L6.5 -47.3L-6.5 -47.3Z"></path><path data-k="far-armL" stroke="#B97A53" stroke-width="6" d="M-10.6 -74.6L-17.6 -61.8L-10.6 -50.9"></path>
+<path data-k="far-sleeveL" stroke="#FF9C86" stroke-width="9" d="M-10.6 -74.6L-15.2 -66.1"></path>
+<g data-k="far-head" transform="translate(-0.6 -74.6)"><path d="M0 -2V-9" stroke="#8E5A3C" stroke-width="7.5"></path><circle cx="-9" cy="-15" r="2.300" fill="#A86D4A"></circle><circle cx="9" cy="-15" r="2.300" fill="#A86D4A"></circle><path d="M-9 -17C-9 -26 9 -26 9 -17C9 -9 5 -5 0 -5C-5 -5 -9 -9 -9 -17Z" fill="#B97A53"></path><path d="M-10 -18C-11 -30 11 -30 10 -18C4 -20.500 -4 -20.500 -10 -18Z" fill="#FFFFFF"></path><path d="M-11 -18C-5 -21.500 5 -21.500 11 -18" stroke="#12241F" stroke-width="2.200"></path><circle cx="-3.500" cy="-14" r="1.200" fill="#12241F"></circle><circle cx="3.500" cy="-14" r="1.200" fill="#12241F"></circle><path d="M-2.500 -9.500C-1 -8.500 1 -8.500 2.500 -9.500" stroke="#12241F" stroke-width="1.200"></path></g>
+<g data-k="far-front" opacity="1"><g data-k="far-racket" transform="translate(15.4 -50.6) rotate(-50)"><path d="M-4 0H15" stroke="#12241F" stroke-width="4"></path><path d="M13 0L18 -4M13 0L18 4" stroke="#FFFFFF" stroke-width="2.4"></path><ellipse cx="28" cy="0" rx="12" ry="9.5" fill="#FFFFFF" fill-opacity=".16" stroke="#FFFFFF" stroke-width="2.8"></ellipse><path d="M20 -6V6M24 -8V8M28 -9V9M32 -8V8M36 -6V6M17 -3H39M17 1H39M18 5H38" stroke="#FFFFFF" stroke-width=".6" opacity=".7"></path></g>
+<path data-k="far-armR" stroke="#B97A53" stroke-width="6" d="M9.4 -74.6L17.4 -61.6L15.4 -50.6"></path><path data-k="far-band" stroke="#FFFFFF" stroke-width="7" stroke-linecap="butt" d="M16.2 -54.8L15.8 -52.8"></path><path data-k="far-sleeveR" stroke="#FF9C86" stroke-width="9" d="M9.4 -74.6L14.7 -66"></path></g>
+</g>
+<g fill="#D4E33A"><circle data-k="tf1" cx="0" cy="0" r="1" opacity="0"></circle><circle data-k="tf2" cx="0" cy="0" r="1" opacity="0"></circle><circle data-k="tf3" cx="0" cy="0" r="1" opacity="0"></circle><circle data-k="tf4" cx="0" cy="0" r="1" opacity="0"></circle><circle data-k="tf5" cx="0" cy="0" r="1" opacity="0"></circle><circle data-k="tf6" cx="0" cy="0" r="1" opacity="0"></circle><circle data-k="tf7" cx="0" cy="0" r="1" opacity="0"></circle><circle data-k="tf8" cx="0" cy="0" r="1" opacity="0"></circle><circle data-k="tf9" cx="0" cy="0" r="1" opacity="0"></circle></g><g data-k="ballFar" opacity="0"><circle r="6.500" fill="#D4E33A" stroke="#12241F" stroke-width="1"></circle><path d="M-4.500 -4.500C-2 -2 -2 2 -4.500 4.500M4.500 -4.500C2 -2 2 2 4.500 4.500" fill="none" stroke="#FFFFFF" stroke-width="1.300"></path></g>
+<g fill="none"><path d="M67.9 200.3L67.9 159.9L412.1 159.9L412.1 200.3Z" fill="#0E3F34" opacity=".45"></path><path d="M73.3 200.3L73.3 161.3M90.0 200.3L90.0 161.3M106.6 200.3L106.6 161.3M123.3 200.3L123.3 161.3M140.0 200.3L140.0 161.3M156.7 200.3L156.7 161.3M173.3 200.3L173.3 161.3M190.0 200.3L190.0 161.3M206.7 200.3L206.7 161.3M223.3 200.3L223.3 161.3M240.0 200.3L240.0 161.3M256.7 200.3L256.7 161.3M273.3 200.3L273.3 161.3M290.0 200.3L290.0 161.3M306.7 200.3L306.7 161.3M323.3 200.3L323.3 161.3M340.0 200.3L340.0 161.3M356.7 200.3L356.7 161.3M373.4 200.3L373.4 161.3M390.0 200.3L390.0 161.3M406.7 200.3L406.7 161.3M67.9 189.5L412.1 189.5M67.9 178.8L412.1 178.8M67.9 169.4L412.1 169.4" fill="none" stroke="#9FC2B8" stroke-width=".9" opacity=".8"></path><path d="M67.9 159.9L412.1 159.9" stroke="#FFFFFF" stroke-width="4.5"></path><path d="M240.0 200.3L240.0 159.9" stroke="#FFFFFF" stroke-width="2.4"></path><path d="M67.9 200.3L67.9 159.9M412.1 200.3L412.1 159.9" stroke="#D4E33A" stroke-width="4.5" stroke-linecap="round"></path></g>
+<g fill="#D4E33A"><circle data-k="tn1" cx="227.1" cy="285.7" r="4.2" opacity="0.54"></circle><circle data-k="tn2" cx="225.3" cy="279.6" r="3.8" opacity="0.48"></circle><circle data-k="tn3" cx="223.4" cy="274.4" r="3.5" opacity="0.42"></circle><circle data-k="tn4" cx="221.7" cy="269.9" r="3.1" opacity="0.36"></circle><circle data-k="tn5" cx="219.9" cy="266.3" r="2.8" opacity="0.3"></circle><circle data-k="tn6" cx="218.2" cy="263.3" r="2.5" opacity="0.24"></circle><circle data-k="tn7" cx="216.6" cy="261" r="2.2" opacity="0.18"></circle><circle data-k="tn8" cx="214.9" cy="259.5" r="1.9" opacity="0.12"></circle><circle data-k="tn9" cx="213.3" cy="258.6" r="1.5" opacity="0.06"></circle></g>
+<ellipse data-k="near-shadow" rx="22" ry="5.500" fill="#06231C" opacity=".4" transform="translate(148.1 375.5) scale(1.266)"></ellipse>
+<g data-k="ballNear" opacity="1" transform="translate(229 292.5) scale(1.017) rotate(260)"><circle r="6.500" fill="#D4E33A" stroke="#12241F" stroke-width="1"></circle><path d="M-4.500 -4.500C-2 -2 -2 2 -4.500 4.500M4.500 -4.500C2 -2 2 2 4.500 4.500" fill="none" stroke="#FFFFFF" stroke-width="1.300"></path></g>
+<g data-k="near" fill="none" stroke-linecap="round" stroke-linejoin="round" transform="translate(148.1 375.5) scale(1.266 1.266)">
+<path data-k="near-legL" stroke="#EDB88F" stroke-width="7.5" d="M-5 -43.7L-16.5 -24.9L-15 -3"></path><path data-k="near-sockL" stroke="#FFFFFF" stroke-width="7" d="M-15.5 -10.5L-15 -3"></path><path data-k="near-shoeL" stroke="#FFFFFF" stroke-width="7.5" d="M-14 -1.5L-19 -1.5"></path><path data-k="near-shortL" stroke="#12241F" stroke-width="12.5" d="M-5 -43.7L-13.3 -30.2"></path><path data-k="near-legR" stroke="#EDB88F" stroke-width="7.5" d="M5 -43.7L16.4 -24.9L14 -3"></path><path data-k="near-sockR" stroke="#FFFFFF" stroke-width="7" d="M14.8 -10.4L14 -3"></path><path data-k="near-shoeR" stroke="#FFFFFF" stroke-width="7.5" d="M13 -1.5L18 -1.5"></path><path data-k="near-shortR" stroke="#12241F" stroke-width="12.5" d="M5 -43.7L13.2 -30.1"></path>
+<g data-k="near-back" opacity="0"><g data-k="near-racket2" transform="translate(38 -60.7) rotate(-6)"><path d="M-4 0H15" stroke="#12241F" stroke-width="4"></path><path d="M13 0L18 -4M13 0L18 4" stroke="#D4E33A" stroke-width="2.4"></path><ellipse cx="28" cy="0" rx="12" ry="9.5" fill="#FFFFFF" fill-opacity=".16" stroke="#D4E33A" stroke-width="2.8"></ellipse><path d="M20 -6V6M24 -8V8M28 -9V9M32 -8V8M36 -6V6M17 -3H39M17 1H39M18 5H38" stroke="#FFFFFF" stroke-width=".6" opacity=".7"></path></g>
+<path data-k="near-armR2" stroke="#EDB88F" stroke-width="6" d="M11 -73.7L25 -65.7L38 -60.7"></path><path data-k="near-band2" stroke="#D4E33A" stroke-width="7" stroke-linecap="butt" d="M33.1 -62.6L35.4 -61.7"></path><path data-k="near-sleeveR2" stroke="#FFFFFF" stroke-width="9" d="M11 -73.7L20.2 -68.4"></path></g>
+<path data-k="near-armL" stroke="#EDB88F" stroke-width="6" d="M-9 -73.7L-22 -65.7L-31 -72.7"></path><path data-k="near-body" fill="#FFFFFF" stroke="#FFFFFF" stroke-width="8" d="M-9 -73.7L11 -73.7L6.5 -46.7L-6.5 -46.7Z"></path>
+<path data-k="near-sleeveL" stroke="#FFFFFF" stroke-width="9" d="M-9 -73.7L-17.6 -68.4"></path>
+<g data-k="near-head" transform="translate(1 -73.7)"><path d="M0 -2V-9" stroke="#DDA27B" stroke-width="7.5"></path><circle cx="-9.500" cy="-15" r="2.600" fill="#EDB88F"></circle><circle cx="9.500" cy="-15" r="2.600" fill="#EDB88F"></circle><path d="M-9 -9C-12 -16 -12 -24 -6 -28C-3 -31 4 -31 7 -28C12 -24 12 -16 9 -9C7 -6 5 -5 4 -7C3 -4 0 -4 -1 -7C-3 -4 -6 -5 -9 -9Z" fill="#1C2026" stroke="#1C2026" stroke-width="1.500"></path><path d="M-6 -21C-3 -26 2 -27 6 -24M-7 -16C-5 -19 -3 -20 -1 -20" stroke="#56606E" stroke-width="1.600"></path></g>
+<g data-k="near-front" opacity="1"><g data-k="near-racket" transform="translate(38 -60.7) rotate(-6)"><path d="M-4 0H15" stroke="#12241F" stroke-width="4"></path><path d="M13 0L18 -4M13 0L18 4" stroke="#D4E33A" stroke-width="2.4"></path><ellipse cx="28" cy="0" rx="12" ry="9.5" fill="#FFFFFF" fill-opacity=".16" stroke="#D4E33A" stroke-width="2.8"></ellipse><path d="M20 -6V6M24 -8V8M28 -9V9M32 -8V8M36 -6V6M17 -3H39M17 1H39M18 5H38" stroke="#FFFFFF" stroke-width=".6" opacity=".7"></path></g>
+<path data-k="near-armR" stroke="#EDB88F" stroke-width="6" d="M11 -73.7L25 -65.7L38 -60.7"></path><path data-k="near-band" stroke="#D4E33A" stroke-width="7" stroke-linecap="butt" d="M33.1 -62.6L35.4 -61.7"></path><path data-k="near-sleeveR" stroke="#FFFFFF" stroke-width="9" d="M11 -73.7L20.2 -68.4"></path></g>
+</g>
+</svg>
+<div style="display: flex; justify-content: space-between; align-items: center; gap: 16px; margin-top: 6px; min-height: 46px">
+<div style="display: flex; align-items: center; gap: 10px; font-weight: 600"><span style="width: 12px; height: 12px; border-radius: 50%; background: #D4E33A" id="rally-dot"></span><span id="rally-text">Retry is in</span></div>
+<button type="button" id="rally" aria-label="Play the tennis animation" style="min-height: 44px; padding: 0 14px; background: transparent; color: #FFFFFF; border: 0; text-decoration: underline; text-underline-offset: 4px">Play</button>
+</div>
+</div>
 </section>
+</div>
+</div>
 
-<section class="ep" data-node>
-<header><p class="num">Episode 2</p><h2>Learning the noise</h2><p class="when">Intern at Dell, March to August 2024</p></header>
-<p>Most of the job, it turned out, was telling real problems from false alarms. I tuned false-positive detection logic and improved process efficiency by 25%.</p>
-<p>I also worked on a self-service ML platform, then took full-stack ownership of an automation tool through to its handover.</p>
-</section>
+<main style="padding: 0 clamp(20px, 6vw, 80px)">
+<div id="work" style="max-width: 1120px; margin: 0 auto">
 
-<section class="ep" data-node>
-<header><p class="num">Episode 3</p><h2>Second serve</h2><p class="when">Software Engineer 1 at Dell, September 2024 to February 2026</p></header>
-<p>My most memorable failure was a Kubernetes deployment that wouldn't go out. The cause was one missing indent.</p>
-<div class="manifest" id="manifest"><pre>kind: Deployment
-spec:
-  template:
-    spec:
-      containers:
-      - name: api
-<span id="img">image: api:1.0</span></pre><p id="out" role="status"></p></div>
-<button class="btn" id="retry" type="button">Retry</button>
-<p style="margin-top:32px">Failure is normal, so I spent these years making it cheaper. I built observability with Dynatrace, and retry and recovery paths in Temporal that took workflows to 99%+ success and cut manual intervention by 60 to 80%.</p>
-<div class="measure" id="measure" role="img" aria-label="Time to detect an incident fell from hours to minutes"><div class="cap">Time to detect an incident</div><div class="track"></div><div class="ends"><span>Minutes</span><span>It used to take hours</span></div></div>
-<p style="margin-top:28px">Along the way: FastAPI services handling 50K+ records per run, API latency down 20 to 30%, and zero-downtime releases.</p>
-</section>
+<article style="display: flex; flex-wrap: wrap; align-items: center; gap: 40px 72px; padding: 104px 0">
+<div style="flex: 1 1 400px; min-width: 0">
+<div style="display: grid; margin-bottom: 20px">
+<h2 style="margin: 0; grid-area: 1 / 1; visibility: var(--tech); font-weight: 600; font-stretch: 110%; font-size: clamp(30px, 3vw, 36px); line-height: 1.12; letter-spacing: -0.02em">Terraform requests that provision themselves</h2>
+<h2 style="margin: 0; grid-area: 1 / 1; visibility: var(--plain); font-weight: 600; font-stretch: 110%; font-size: clamp(30px, 3vw, 36px); line-height: 1.12; letter-spacing: -0.02em">Requests that set themselves up</h2>
+</div>
+<div style="display: grid">
+<div style="grid-area: 1 / 1; min-width: 0; visibility: var(--tech)">
+<p style="margin: 0"><strong style="font-weight: 600">Problem.</strong> Provisioning depended on manual steps that were hard to standardise at scale.</p>
+<p style="margin: 12px 0 0"><strong style="font-weight: 600">Approach.</strong> I connected the ServiceNow API to Temporal workflows and made OPA policy the gatekeeper, so governance is enforced along the way.</p>
+<p style="margin: 12px 0 0"><strong style="font-weight: 600">Result.</strong> 80% of the manual intervention is gone.</p>
+</div>
+<div style="grid-area: 1 / 1; min-width: 0; visibility: var(--plain)">
+<p style="margin: 0">Teams need computing power to do their work, and setting it up used to mean people working through steps by hand.</p>
+<p style="margin: 12px 0 0">I built a system that takes the request, checks it against the rules, and sets everything up. Most of the manual work, 80% of it, is gone.</p>
+</div>
+</div>
+<button type="button" data-simplify="provisioning" aria-label="Simplify: provisioning" style="margin-top: 28px; min-height: 46px; padding: 0 20px; background: #FFFFFF; color: #0E3F34; border: 2px solid #0E3F34; border-radius: 3px">Simplify</button>
+</div>
+<div style="flex: 1 1 440px; min-width: 0; box-sizing: border-box; background: #EAF1EE; border-radius: 6px; padding: clamp(24px, 3.4vw, 44px) clamp(20px, 3.1vw, 40px); display: grid">
+<div style="grid-area: 1 / 1; display: flex; flex-direction: column; visibility: var(--tech)">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 16px; background: #FFFFFF; border: 1px solid #A9C2B9; border-radius: 4px; padding: 15px 18px"><span style="font-weight: 600">ServiceNow</span><span style="font-size: 16px; color: #48615A">Request comes in</span></div>
+<div style="width: 2px; height: 24px; background: #0E3F34; margin-left: 32px"></div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 16px; background: #FFFFFF; border: 1px solid #A9C2B9; border-radius: 4px; padding: 15px 18px"><span style="font-weight: 600">Temporal</span><span style="font-size: 16px; color: #48615A">Runs and retries the workflow</span></div>
+<div style="width: 2px; height: 24px; background: #0E3F34; margin-left: 32px"></div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 16px; background: #D4E33A; border: 1px solid #12241F; border-radius: 4px; padding: 15px 18px"><span style="font-weight: 600">OPA</span><span style="font-size: 16px">Checks it against policy</span></div>
+<div style="width: 2px; height: 24px; background: #0E3F34; margin-left: 32px"></div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 0 16px; background: #0E3F34; color: #FFFFFF; border: 1px solid #0E3F34; border-radius: 4px; padding: 15px 18px"><span style="font-weight: 600">Terraform</span><span style="font-size: 16px; color: #CFE0DA">Applies the change</span></div>
+</div>
+<div style="grid-area: 1 / 1; display: flex; flex-direction: column; visibility: var(--plain)">
+<div style="background: #FFFFFF; border: 1px solid #A9C2B9; border-radius: 4px; padding: 15px 18px; font-weight: 600">Someone asks for what they need</div>
+<div style="width: 2px; height: 24px; background: #0E3F34; margin-left: 32px"></div>
+<div style="background: #FFFFFF; border: 1px solid #A9C2B9; border-radius: 4px; padding: 15px 18px; font-weight: 600">The system picks it up</div>
+<div style="width: 2px; height: 24px; background: #0E3F34; margin-left: 32px"></div>
+<div style="background: #D4E33A; border: 1px solid #12241F; border-radius: 4px; padding: 15px 18px; font-weight: 600">It checks the rules</div>
+<div style="width: 2px; height: 24px; background: #0E3F34; margin-left: 32px"></div>
+<div style="background: #0E3F34; color: #FFFFFF; border: 1px solid #0E3F34; border-radius: 4px; padding: 15px 18px; font-weight: 600">Everything is set up</div>
+</div>
+</div>
+</article>
 
-<section class="ep" data-node>
-<header><p class="num">Episode 4</p><h2>Giving time back</h2><p class="when">Software Engineer 2 at Dell, since February 2026</p></header>
-<p>I now look for the work people shouldn't have to do. A health categorisation system across 15 microservices took CI triage from ten people to three.</p>
-<div class="people" id="people" role="img" aria-label="Ten people on triage became three"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-<p class="cap">Ten people on triage, now three.</p>
-<p style="margin-top:28px">Connecting ServiceNow to Temporal, with OPA enforcing policy, removed 80% of the manual work in Terraform provisioning. Snyk in the development workflow took critical fixes from five people to two. Two new services for our Infrastructure Data Mart cut data quality issues from daily to weekly.</p>
-</section>
+<article style="display: flex; flex-wrap: wrap-reverse; align-items: center; gap: 40px 72px; padding: 0 0 104px">
+<div role="img" aria-label="Ten people used to triage CI failures. Now three do." style="flex: 1 1 440px; min-width: 0; box-sizing: border-box; background: #EAF1EE; border-radius: 6px; padding: clamp(28px, 4vw, 52px) clamp(20px, 3.1vw, 40px); display: flex; flex-direction: column; gap: 36px">
+<div><div style="display: grid; grid-template-columns: repeat(10, minmax(0, 28px)); gap: clamp(5px, 0.8vw, 10px)">
+<span style="aspect-ratio: 1; border-radius: 50%; background: #0E3F34"></span><span style="aspect-ratio: 1; border-radius: 50%; background: #0E3F34"></span><span style="aspect-ratio: 1; border-radius: 50%; background: #0E3F34"></span><span style="aspect-ratio: 1; border-radius: 50%; background: #0E3F34"></span><span style="aspect-ratio: 1; border-radius: 50%; background: #0E3F34"></span><span style="aspect-ratio: 1; border-radius: 50%; background: #0E3F34"></span><span style="aspect-ratio: 1; border-radius: 50%; background: #0E3F34"></span><span style="aspect-ratio: 1; border-radius: 50%; background: #0E3F34"></span><span style="aspect-ratio: 1; border-radius: 50%; background: #0E3F34"></span><span style="aspect-ratio: 1; border-radius: 50%; background: #0E3F34"></span>
+</div><div style="margin-top: 12px; color: #48615A">Before: ten people</div></div>
+<div><div style="display: grid; grid-template-columns: repeat(10, minmax(0, 28px)); gap: clamp(5px, 0.8vw, 10px)">
+<span style="aspect-ratio: 1; border-radius: 50%; background: #0E3F34"></span><span style="aspect-ratio: 1; border-radius: 50%; background: #0E3F34"></span><span style="aspect-ratio: 1; border-radius: 50%; background: #0E3F34"></span>
+<span style="aspect-ratio: 1; box-sizing: border-box; border-radius: 50%; border: 2px solid #A9C2B9"></span><span style="aspect-ratio: 1; box-sizing: border-box; border-radius: 50%; border: 2px solid #A9C2B9"></span><span style="aspect-ratio: 1; box-sizing: border-box; border-radius: 50%; border: 2px solid #A9C2B9"></span><span style="aspect-ratio: 1; box-sizing: border-box; border-radius: 50%; border: 2px solid #A9C2B9"></span><span style="aspect-ratio: 1; box-sizing: border-box; border-radius: 50%; border: 2px solid #A9C2B9"></span><span style="aspect-ratio: 1; box-sizing: border-box; border-radius: 50%; border: 2px solid #A9C2B9"></span><span style="aspect-ratio: 1; box-sizing: border-box; border-radius: 50%; border: 2px solid #A9C2B9"></span>
+</div><div style="margin-top: 12px; color: #48615A">After: three people</div></div>
+</div>
+<div style="flex: 1 1 400px; min-width: 0">
+<div style="display: grid; margin-bottom: 20px">
+<h2 style="margin: 0; grid-area: 1 / 1; visibility: var(--tech); font-weight: 600; font-stretch: 110%; font-size: clamp(30px, 3vw, 36px); line-height: 1.12; letter-spacing: -0.02em">CI failures, sorted before anyone looks</h2>
+<h2 style="margin: 0; grid-area: 1 / 1; visibility: var(--plain); font-weight: 600; font-stretch: 110%; font-size: clamp(30px, 3vw, 36px); line-height: 1.12; letter-spacing: -0.02em">Failed checks that sort themselves out</h2>
+</div>
+<div style="display: grid">
+<div style="grid-area: 1 / 1; min-width: 0; visibility: var(--tech)">
+<p style="margin: 0"><strong style="font-weight: 600">Problem.</strong> Ten people were spending time working out which CI failures mattered.</p>
+<p style="margin: 12px 0 0"><strong style="font-weight: 600">Approach.</strong> A CI health system that pulls from multiple data sources and classifies results across 15 microservices.</p>
+<p style="margin: 12px 0 0"><strong style="font-weight: 600">Result.</strong> Three people now cover the same triage.</p>
+</div>
+<div style="grid-area: 1 / 1; min-width: 0; visibility: var(--plain)">
+<p style="margin: 0">Every time engineers change software, automatic checks run. When one fails, someone has to work out whether it matters.</p>
+<p style="margin: 12px 0 0">I built a system that sorts those failures by itself. The job used to take ten people, and now it takes three.</p>
+</div>
+</div>
+<button type="button" data-simplify="CI failures" aria-label="Simplify: CI failures" style="margin-top: 28px; min-height: 46px; padding: 0 20px; background: #FFFFFF; color: #0E3F34; border: 2px solid #0E3F34; border-radius: 3px">Simplify</button>
+</div>
+</article>
 
-<section class="ep" data-node>
-<header><p class="num">Episode 5</p><h2>Failures that explain themselves</h2><p class="when">Now</p></header>
-<p>I'm prototyping an LLM-assisted root-cause tool. It reads Temporal workflow logs and Kubernetes pod events, then says in plain language what went wrong.</p>
-<p>Outside Dell I'm building GajiBersih, which works out your take-home pay in Malaysia after EPF, SOCSO, EIS, SKBBK, and income tax.</p>
-<a class="go" href="https://gajibersih.yominaa.workers.dev/">Try GajiBersih</a>
-</section>
-
-<section class="ep">
-<h2>What the time is for</h2>
-<ul class="off" id="off">
-<li><svg viewBox="0 0 56 56" fill="none" stroke="#16294D" stroke-width="2"><circle cx="28" cy="28" r="23" fill="#D4E33A"/><path d="M13 11c9 8 9 26 0 34M43 11c-9 8-9 26 0 34"/></svg>Tennis</li>
-<li><svg viewBox="0 0 56 56" fill="none" stroke="#16294D" stroke-width="2" stroke-linejoin="round"><rect x="5" y="9" width="46" height="30" rx="2"/><path d="M28 39v9M17 48h22"/></svg>PC gaming</li>
-<li><svg viewBox="0 0 56 56" fill="#16294D"><circle cx="28" cy="15" r="8"/><path d="M23 22h10l3 18H20z"/><rect x="14" y="40" width="28" height="8" rx="1"/></svg>Chess</li>
-<li><svg viewBox="0 0 56 56" fill="none" stroke="#16294D" stroke-width="2" stroke-linejoin="round"><circle cx="28" cy="28" r="23"/><path d="M23 18l15 10-15 10z" fill="#16294D"/></svg>K-dramas</li>
-</ul>
-</section>
-
-<section class="tbc" data-node id="end">
-<h2>To be continued</h2>
-<p><a href="mailto:niksyahmiirfan01@gmail.com">niksyahmiirfan01@gmail.com</a></p>
-<p><a href="https://linkedin.com/in/nik-syahmi">linkedin.com/in/nik-syahmi</a></p>
-</section>
+<article style="display: flex; flex-wrap: wrap; align-items: center; gap: 40px 72px; padding: 0 0 112px">
+<div style="flex: 1 1 400px; min-width: 0">
+<h2 style="margin: 0 0 20px; font-weight: 600; font-stretch: 110%; font-size: clamp(30px, 3vw, 36px); line-height: 1.12; letter-spacing: -0.02em">Failures that explain themselves</h2>
+<div style="display: grid">
+<div style="grid-area: 1 / 1; min-width: 0; visibility: var(--tech)">
+<p style="margin: 0"><strong style="font-weight: 600">Problem.</strong> Finding a root cause means reading workflow logs and pod events side by side.</p>
+<p style="margin: 12px 0 0"><strong style="font-weight: 600">Approach.</strong> An LLM-assisted tool that ingests both and translates the failure into a natural-language summary.</p>
+<p style="margin: 12px 0 0"><strong style="font-weight: 600">Status.</strong> Prototype built.</p>
+</div>
+<div style="grid-area: 1 / 1; min-width: 0; visibility: var(--plain)">
+<p style="margin: 0">When software breaks, the reason is usually buried in long technical records.</p>
+<p style="margin: 12px 0 0">I built a prototype that uses AI to read them and say what went wrong. It's like a mechanic telling you what's wrong with the car, instead of handing you the wiring diagram.</p>
+</div>
+</div>
+<button type="button" data-simplify="root-cause tool" aria-label="Simplify: root-cause tool" style="margin-top: 28px; min-height: 46px; padding: 0 20px; background: #FFFFFF; color: #0E3F34; border: 2px solid #0E3F34; border-radius: 3px">Simplify</button>
+</div>
+<div style="flex: 1 1 440px; min-width: 0; box-sizing: border-box; background: #EAF1EE; border-radius: 6px; padding: clamp(24px, 3.4vw, 44px) clamp(20px, 3.1vw, 40px); display: grid">
+<div style="grid-area: 1 / 1; display: flex; flex-direction: column; visibility: var(--tech)">
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px">
+<div style="background: #FFFFFF; border: 1px solid #A9C2B9; border-radius: 4px; padding: 15px 18px; font-weight: 600">Temporal workflow logs</div>
+<div style="background: #FFFFFF; border: 1px solid #A9C2B9; border-radius: 4px; padding: 15px 18px; font-weight: 600">Kubernetes pod events</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px"><div style="width: 2px; height: 28px; background: #0E3F34; margin: 0 auto"></div><div style="width: 2px; height: 28px; background: #0E3F34; margin: 0 auto"></div></div>
+<div style="flex: 1; background: #0E3F34; color: #FFFFFF; border-radius: 4px; padding: 20px 22px"><div style="font-weight: 600">Example summary</div><div style="margin-top: 6px; color: #CFE0DA">The pod ran out of memory and restarted, so the workflow step timed out.</div></div>
+</div>
+<div style="grid-area: 1 / 1; display: flex; flex-direction: column; visibility: var(--plain)">
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px">
+<div style="background: #FFFFFF; border: 1px solid #A9C2B9; border-radius: 4px; padding: 15px 18px; font-weight: 600">What the job was doing</div>
+<div style="background: #FFFFFF; border: 1px solid #A9C2B9; border-radius: 4px; padding: 15px 18px; font-weight: 600">What the machine was doing</div>
+</div>
+<div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px"><div style="width: 2px; height: 28px; background: #0E3F34; margin: 0 auto"></div><div style="width: 2px; height: 28px; background: #0E3F34; margin: 0 auto"></div></div>
+<div style="flex: 1; background: #0E3F34; color: #FFFFFF; border-radius: 4px; padding: 20px 22px"><div style="font-weight: 600">Example answer</div><div style="margin-top: 6px; color: #CFE0DA">The machine ran out of memory, so the job stopped halfway.</div></div>
+</div>
+</div>
+</article>
+</div>
 </main>
-<footer>
-<h3>Tools</h3>
-<p>Python, FastAPI, Temporal, Kafka, PostgreSQL, Redis, Kubernetes, Terraform, GitLab CI/CD, Dynatrace, AWS, Azure</p>
-<h3>Certifications</h3>
-<p>AWS Cloud Practitioner, AWS AI Practitioner, Azure Administrator Associate, Azure Fundamentals, Huawei Cloud Developer Associate</p>
-<h3>Also built</h3>
-<p>BookTrack, a serverless book management system on AWS Lambda and DynamoDB</p>
+
+<section style="background: #0E3F34; color: #FFFFFF; padding: 96px clamp(20px, 6vw, 80px)">
+<div style="max-width: 1120px; margin: 0 auto; display: flex; flex-wrap: wrap; align-items: center; gap: 40px 72px">
+<div style="flex: 1 1 400px; min-width: 0">
+<h2 style="margin: 0 0 20px; font-weight: 600; font-stretch: 110%; font-size: clamp(32px, 3.6vw, 44px); line-height: 1.08; letter-spacing: -0.02em; text-wrap: balance">I love building things, and breaking them</h2>
+<div style="display: grid">
+<div style="grid-area: 1 / 1; min-width: 0; visibility: var(--tech)">
+<p style="margin: 0; color: #CFE0DA">My most memorable failure was a Kubernetes deployment that wouldn't go out. The cause was one missing indent in the manifest.</p>
+<p style="margin: 12px 0 0; color: #CFE0DA">These days I build systems that expect failure. They retry, recover, and say what went wrong.</p>
+</div>
+<div style="grid-area: 1 / 1; min-width: 0; visibility: var(--plain)">
+<p style="margin: 0; color: #CFE0DA">My most memorable failure was a release that wouldn't go out, all because one line in a settings file started in the wrong place.</p>
+<p style="margin: 12px 0 0; color: #CFE0DA">These days I build systems that expect things to go wrong, and recover when they do.</p>
+</div>
+</div>
+<button type="button" data-simplify="failed release" aria-label="Simplify: failed release" style="margin-top: 28px; min-height: 46px; padding: 0 20px; background: transparent; color: #FFFFFF; border: 2px solid #FFFFFF; border-radius: 3px">Simplify</button>
+</div>
+<div style="flex: 1 1 440px; min-width: 0; box-sizing: border-box; background: #FFFFFF; color: #12241F; border-radius: 6px; padding: 28px clamp(20px, 2.6vw, 32px)">
+<div style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 16px; line-height: 1.7; white-space: pre; overflow-x: auto">spec:
+  containers:
+  - name: api
+<span id="line" style="display: inline-block; padding: 0 6px; margin-left: calc(2ch - 6px); background: #F6D5CE; border-radius: 3px">image: api:1.0</span></div>
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px 20px; margin-top: 20px; padding-top: 20px; border-top: 1px solid #A9C2B9">
+<div id="status" role="status" style="font-weight: 600; color: #A3281A">Deployment failed</div>
+<button type="button" id="fix" style="min-height: 46px; padding: 0 20px; background: #D4E33A; color: #12241F; border: 0; border-radius: 3px">Fix the indent</button>
+</div>
+</div>
+</div>
+</section>
+
+<section id="skills" style="padding: 104px clamp(20px, 6vw, 80px) 96px">
+<div style="max-width: 1120px; margin: 0 auto">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 20px 40px; margin-bottom: 44px">
+<h2 style="margin: 0; font-weight: 600; font-stretch: 110%; font-size: clamp(30px, 3vw, 36px); line-height: 1.12; letter-spacing: -0.02em">What I bring to a team</h2>
+<button type="button" data-simplify="experience" aria-label="Simplify: experience" style="min-height: 46px; padding: 0 20px; background: #FFFFFF; color: #0E3F34; border: 2px solid #0E3F34; border-radius: 3px">Simplify</button>
+</div>
+<div style="display: grid">
+<div style="grid-area: 1 / 1; min-width: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 36px 72px; align-content: start; visibility: var(--tech)">
+<div><h3 style="margin: 0 0 6px; font-size: 21px; font-weight: 600">Backend and data services</h3><p style="margin: 0">Python and FastAPI microservices processing 50K+ records per run, with API latency cut by 20 to 30%.</p></div>
+<div><h3 style="margin: 0 0 6px; font-size: 21px; font-weight: 600">Workflow automation</h3><p style="margin: 0">Temporal workflows with 99%+ success, and 60 to 80% less manual operational work.</p></div>
+<div><h3 style="margin: 0 0 6px; font-size: 21px; font-weight: 600">Observability</h3><p style="margin: 0">End-to-end Dynatrace monitoring that took incident detection from hours to minutes.</p></div>
+<div><h3 style="margin: 0 0 6px; font-size: 21px; font-weight: 600">Delivery and security</h3><p style="margin: 0">Zero-downtime releases on Kubernetes with GitLab CI/CD, and Snyk built into the development workflow.</p></div>
+</div>
+<div style="grid-area: 1 / 1; min-width: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: 36px 72px; align-content: start; visibility: var(--plain)">
+<div><h3 style="margin: 0 0 6px; font-size: 21px; font-weight: 600">The parts you don't see</h3><p style="margin: 0">I build the software behind the scenes that other software relies on, and I make it faster.</p></div>
+<div><h3 style="margin: 0 0 6px; font-size: 21px; font-weight: 600">Jobs that run themselves</h3><p style="margin: 0">Long, multi-step tasks succeed more than 99% of the time, with far less work by hand.</p></div>
+<div><h3 style="margin: 0 0 6px; font-size: 21px; font-weight: 600">Early warnings</h3><p style="margin: 0">Problems that used to take hours to notice now show up within minutes.</p></div>
+<div><h3 style="margin: 0 0 6px; font-size: 21px; font-weight: 600">Safe updates</h3><p style="margin: 0">New versions go out without switching anything off, and security gaps are caught early.</p></div>
+</div>
+</div>
+</div>
+</section>
+
+<section style="background: #EAF1EE; padding: 88px clamp(20px, 6vw, 80px)">
+<div style="max-width: 1120px; margin: 0 auto">
+<h2 style="margin: 0 0 36px; font-weight: 600; font-stretch: 110%; font-size: clamp(30px, 3vw, 36px); line-height: 1.12; letter-spacing: -0.02em">Side projects</h2>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 36px 56px">
+<div><h3 style="margin: 0 0 6px; font-size: 21px; font-weight: 600"><a href="https://gajibersih.yominaa.workers.dev/">GajiBersih</a></h3><p style="margin: 0">Works out your take-home pay in Malaysia after statutory deductions and income tax.</p></div>
+<div><h3 style="margin: 0 0 6px; font-size: 21px; font-weight: 600"><a href="https://github.com/niksyahmiirfan/TweetPeace">TweetPeace</a></h3><p style="margin: 0">Finds cyberbullying in tweets, sorts it into categories, and rates how harmful it is.</p></div>
+<div><h3 style="margin: 0 0 6px; font-size: 21px; font-weight: 600">BookTrack</h3><p style="margin: 0">Keeps a book collection, its details, and reading status in one place.</p></div>
+</div>
+</div>
+</section>
+
+<footer id="contact" style="padding: 96px clamp(20px, 6vw, 80px) 64px">
+<div style="max-width: 1120px; margin: 0 auto">
+<h2 style="margin: 0; font-weight: 600; font-stretch: 118%; font-size: clamp(36px, 5vw, 64px); line-height: 1.04; letter-spacing: -0.03em">Let's talk</h2>
+<div style="display: flex; flex-wrap: wrap; gap: 4px 32px; margin-top: 20px; font-size: 21px"><a href="mailto:niksyahmiirfan01@gmail.com" style="padding: 9px 0">niksyahmiirfan01@gmail.com</a><a href="https://linkedin.com/in/nik-syahmi" style="padding: 9px 0">LinkedIn</a><a href="https://github.com/niksyahmiirfan" style="padding: 9px 0">GitHub</a></div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); gap: 20px 72px; margin-top: 64px; padding-top: 28px; border-top: 2px solid #12241F; font-size: 16px; color: #48615A">
+<p style="margin: 0">Certified in AWS (Cloud and AI Practitioner), Azure (Administrator Associate and Fundamentals), and Huawei Cloud (Developer Associate).</p>
+<p style="margin: 0">Software engineering degree from Universiti Putra Malaysia. Off the clock: tennis, chess, PC games, and K-dramas.</p>
+</div>
+</div>
 </footer>
 </div>
 <script>
-(function(){
-var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
-var NS='http://www.w3.org/2000/svg',svg=document.getElementById('thread');
-function el(n,a){var e=document.createElementNS(NS,n);for(var k in a)e.setAttribute(k,a[k]);svg.appendChild(e);return e}
-function docY(e){return e.getBoundingClientRect().top+scrollY}
-function clamp(v,a,b){return Math.min(b,Math.max(a,v))}
-var base,live,ball,seam,snag,nodes=[],table=[],total=0,snagLen=0,snagY=0,cur=0,passed=false;
-var mf=document.getElementById('manifest'),out=document.getElementById('out'),btn=document.getElementById('retry');
-var FAIL='$ kubectl apply -f deployment.yaml\nerror: strict decoding error: unknown field "spec.template.spec.image"';
-out.style.whiteSpace='pre-wrap';out.textContent=FAIL;
-function fix(auto){mf.classList.add('fixed');out.textContent=(auto?'$ retrying automatically\n':'$ kubectl apply -f deployment.yaml\n')+'deployment.apps/api created';btn.textContent='Break it again';passed=true}
-function brk(){mf.classList.remove('fixed');out.textContent=FAIL;btn.textContent='Retry'}
-btn.addEventListener('click',function(){mf.classList.contains('fixed')?brk():fix(false)});
+(function () {
+// Simplify buttons
+document.querySelectorAll('[data-simplify]').forEach(function (b) {
+b.addEventListener('click', function () {
+var on = b.closest('article, section').classList.toggle('simple');
+b.textContent = on ? 'Show technical version' : 'Simplify';
+b.setAttribute('aria-label', b.textContent + ': ' + b.dataset.simplify);
+showDeploy();
+});
+});
 
-function layout(){
- svg.innerHTML='';nodes=[];
- var H=document.documentElement.scrollHeight,W=document.documentElement.clientWidth;
- svg.setAttribute('width',W);svg.setAttribute('height',H);svg.setAttribute('viewBox','0 0 '+W+' '+H);
- var wrap=document.querySelector('.wrap').getBoundingClientRect();
- var gx=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--x'))||44,x=wrap.left+gx;
- var r=W<=640?12:26,h=W<=640?70:96;
- var marks=[].map.call(document.querySelectorAll('[data-node]'),function(s){return docY(s.querySelector('h2'))+28});
- var last=marks[marks.length-1];
- snagY=docY(mf)+mf.offsetHeight*.45;
- var startY=innerHeight*.5;
- var d='M'+x+' '+startY+' V'+snagY+' C'+x+' '+(snagY+h*.9)+' '+(x+2*r)+' '+(snagY+h*.9)+' '+(x+2*r)+' '+(snagY+h*.45)+' C'+(x+2*r)+' '+snagY+' '+x+' '+(snagY+h*.2)+' '+x+' '+(snagY+h)+' V'+last;
- base=el('path',{d:d,fill:'none',stroke:'#B4C4D3','stroke-width':1.5});
- live=el('path',{d:d,fill:'none',stroke:'#16294D','stroke-width':2.5,'stroke-linecap':'round'});
- total=live.getTotalLength();live.style.strokeDasharray=total;
- table=[];var m=0;for(var l=0;l<=total;l+=4){var y=live.getPointAtLength(l).y;m=Math.max(m,y);table.push(m)}
- snagLen=snagY-startY;
- marks.forEach(function(y){nodes.push({y:y,e:el('circle',{cx:x,cy:y,r:6,fill:'#E3ECF2',stroke:'#B4C4D3','stroke-width':2})})});
- snag=el('circle',{cx:x,cy:snagY,r:6,fill:'#E3ECF2',stroke:'#B4C4D3','stroke-width':2});
- ball=el('g',{});
- var c=document.createElementNS(NS,'circle');c.setAttribute('r',9);c.setAttribute('fill','#D4E33A');c.setAttribute('stroke','#16294D');c.setAttribute('stroke-width',1.5);ball.appendChild(c);
- seam=document.createElementNS(NS,'path');seam.setAttribute('d','M-5 -7c4 4 4 10 0 14M5 -7c-4 4-4 10 0 14');seam.setAttribute('fill','none');seam.setAttribute('stroke','#16294D');seam.setAttribute('stroke-width',1);ball.appendChild(seam);
- measureDots();cur=Math.min(cur,total);paint(target());
+// The indentation bug
+var fixed = false, fix = document.getElementById('fix'), line = document.getElementById('line'), status = document.getElementById('status');
+function showDeploy() {
+var plain = fix.closest('section').classList.contains('simple');
+var text = fixed ? (plain ? 'The release went out' : 'Deployment created') : (plain ? 'The release is stuck' : 'Deployment failed');
+if (status.textContent !== text) status.textContent = text;
+status.style.color = fixed ? '#0E3F34' : '#A3281A';
+line.style.marginLeft = fixed ? 'calc(4ch - 6px)' : 'calc(2ch - 6px)';
+line.style.background = fixed ? '#D4E33A' : '#F6D5CE';
+fix.textContent = fixed ? 'Break it again' : 'Fix the indent';
 }
-function target(){
- var max=document.documentElement.scrollHeight-innerHeight;
- var tipY=scrollY+innerHeight*.55,l;
- if(scrollY>=max-2){l=total}else{
-  var lo=0,hi=table.length-1;while(lo<hi){var mid=(lo+hi)>>1;if(table[mid]>=tipY)hi=mid;else lo=mid+1}
-  l=lo*4;
- }
- if(!passed&&tipY>snagY+innerHeight*.42){fix(true)}
- if(!passed)l=Math.min(l,snagLen);
- return clamp(l,0,total);
-}
-function paint(l){
- live.style.strokeDashoffset=total-l;
- var p=live.getPointAtLength(l);ball.setAttribute('transform','translate('+p.x+' '+p.y+') rotate('+(l/2.2)+')');
- var reached=table[Math.min(table.length-1,Math.round(l/4))]||0;
- nodes.forEach(function(n){var on=reached>=n.y-1;n.e.setAttribute('fill',on?'#16294D':'#E3ECF2');n.e.setAttribute('stroke',on?'#16294D':'#B4C4D3')});
- var stuck=!passed&&l>=snagLen-1,done=passed&&reached>=snagY;
- snag.setAttribute('fill',stuck?'#B92C1A':done?'#16294D':'#E3ECF2');snag.setAttribute('stroke',stuck?'#B92C1A':done?'#16294D':'#B4C4D3');
-}
+fix.addEventListener('click', function () { fixed = !fixed; showDeploy(); });
 
-var measure=document.getElementById('measure');
-var people=[].slice.call(document.querySelectorAll('#people i')),seven=people.slice(3);
-var offList=document.getElementById('off'),icons=[].slice.call(offList.querySelectorAll('svg'));
-var floaters=[],pts=[],s0=0,s1=1;
-if(reduce){seven.forEach(function(d){d.classList.add('left')});measure.classList.add('seen')}
-else{
- document.documentElement.classList.add('js-drift');
- floaters=seven.map(function(){var f=document.createElement('div');f.className='floater';document.body.appendChild(f);return f});
- if('IntersectionObserver'in window){new IntersectionObserver(function(e,o){if(e[0].isIntersecting){measure.classList.add('seen');o.disconnect()}},{threshold:.9}).observe(measure)}else{measure.classList.add('seen')}
+// The tennis point
+var tennis = (function () {
+const F = 1019, D = 26, H = 13.4, HOR = -160, CX = 240, NET = 11.9, LEN = 10.6;
+const proj = (x, y, z) => { const k = F / (y + D); return [CX + x * k, HOR + (H - z) * k, k]; };
+const EX = 1.76;
+const size = (y) => (1.8 * EX * F / (y + D)) / 100;
+const P = {
+ready: [0,-44, 0,-74, -12,0, 12,0, 16,-50, -50, -10,-50, 18,-61, -17,-61],
+stand: [0,-47, 0,-78, -7,0, 7,0, 16,-47, 62, -16,-47, 15,-63, -15,-63],
+sad: [0,-46, 1,-74, -8,0, 8,0, 15,-43, 72, -13,-43, 16,-59, -14,-59],
+toss: [-1,-47, -3,-77, -9,0, 10,0, 24,-90, -78, -14,-109, 22,-74, -15,-93],
+drop: [0,-45, -2,-75, -9,0, 10,0, 14,-91, 68, -18,-94, 23,-82, -19,-79],
+serve: [1,-53, 1,-84, -7,-6, 7,-4, 15,-115, -83, -9,-66, 14,-100, -17,-72],
+serveMid: [1,-49, 0,-79, -9,-2, 9,-3, 27,-90, -12, -15,-60, 22,-80, -19,-67],
+serveEnd: [0,-44, -3,-73, -12,0, 11,-2, -10,-52, 150, -22,-52, 5,-60, -20,-64],
+fhBack: [1,-42, 3,-72, -13,0, 15,0, 40,-61, -28, -3,-56, 26,-63, -14,-61],
+fhHit: [0,-43, 1,-73, -15,0, 14,0, 38,-60, -6, -31,-72, 25,-65, -22,-65],
+fhEnd: [-1,-44, -1,-74, -14,0, 13,-1, -10,-78, -150, -17,-78, 6,-66, -21,-66],
+reach: [-4,-34, -9,-61, -25,0, 22,0, -31,-60, -168, -9,-42, -15,-59, -20,-50],
+sadB: [0,-46, 1,-74, -8,0, 8,0, 15,-43, -288, -13,-43, 16,-59, -14,-59],
+readyB: [0,-44, 0,-74, -12,0, 12,0, 16,-50, -410, -10,-50, 18,-61, -17,-61],
+win1: [0,-48, 0,-79, -9,0, 9,0, 18,-107, -76, -18,-107, 19,-91, -19,-91],
+win2: [0,-52, 0,-83, -8,-6, 8,-6, 21,-113, -84, -21,-113, 18,-97, -18,-97]
+};
+const racketHead = (p) => { const a = p[10] * Math.PI / 180; return [p[8] + 26 * Math.cos(a), p[9] + 26 * Math.sin(a)]; };
+const NEAR = [
+[0,'ready',1.6],[0.5,'ready',1.6],[1.1,'toss',1.6],[1.45,'drop',1.6],[1.62,'serve',1.6],[1.75,'serveMid',1.6],[1.95,'serveEnd',1.5],[2.6,'sad',1.6],[3.3,'sad',1.6],
+[3.7,'ready',1.6],[4.25,'toss',1.6],[4.6,'drop',1.6],[4.77,'serve',1.6],[4.9,'serveMid',1.55],[5.1,'serveEnd',1.4],[5.45,'ready',1.0],[5.95,'fhBack',-1.2],[6.75,'fhBack',-2.3],[6.95,'fhHit',-2.3],[7.25,'fhEnd',-2.2],[7.8,'ready',-1.8],
+[8.2,'win1',-1.6],[8.45,'win2',-1.6],[8.7,'win1',-1.6],[8.95,'win2',-1.6],[9.2,'win1',-1.6],[9.7,'stand',-1.4],[10.8,'ready',1.6],[LEN,'ready',1.6]
+];
+const FAR = [
+[0,'ready',-3.0],[1.6,'ready',-3.0],[2.4,'stand',-3.0],[3.6,'stand',-3.0],[4.1,'ready',-3.0],[4.9,'ready',-3.0],[5.35,'fhBack',-3.2],[5.6,'fhHit',-3.2],[5.9,'fhEnd',-3.0],[6.4,'ready',-1.4],[7.0,'ready',-1.0],
+[7.8,'reach',1.6],[8.3,'reach',1.8],[8.8,'sadB',1.9],[9.6,'sadB',1.7],[LEN,'readyB',-3.0]
+];
+NEAR[NEAR.length - 2][0] = 10.5;
+const NY = -0.5, FY = 24.6;
+const hit = (track, i, y, flip) => { const s = size(y), k = F / (y + D), h = racketHead(P[track[i][1]]); return [track[i][2] + (flip ? -1 : 1) * h[0] * s / k, y + (flip ? -0.2 : 0.2), -h[1] * s / k]; };
+const at = (track, name, n) => { let c = 0; for (let i = 0; i < track.length; i++) if (track[i][1] === name && ++c === n) return i; };
+const s1 = hit(NEAR, at(NEAR, 'serve', 1), NY), s2 = hit(NEAR, at(NEAR, 'serve', 2), NY), n1 = hit(NEAR, at(NEAR, 'fhHit', 1), NY), f1 = hit(FAR, at(FAR, 'fhHit', 1), FY, true);
+const hand = [1.6 - 14 * size(NY) / (F / (NY + D)), NY + 0.2, 116 * size(NY) / (F / (NY + D))];
+const low = [hand[0], hand[1], hand[2] * 0.52];
+const B = [
+[0, low, 0.75, low, 0], [0.75, low, 1.02, hand, 0], [1.02, hand, 1.62, s1, 1.3],
+[1.62, s1, 1.98, [0.1, NET - 0.25, 0.75], 0.1], [1.98, [0.1, NET - 0.25, 0.75], 2.25, [0.12, NET - 0.7, 0.12], 0], [2.25, [0.12, NET - 0.7, 0.12], 2.6, [0.2, NET - 1.6, 0.12], 0.25], [2.6, [0.2, NET - 1.6, 0.12], 3.3, [0.25, NET - 2.1, 0.12], 0],
+[3.55, low, 3.9, low, 0], [3.9, low, 4.17, hand, 0], [4.17, hand, 4.77, s2, 1.3],
+[4.77, s2, 5.2, [-2.7, 17, 0.12], 0.5], [5.2, [-2.7, 17, 0.12], 5.6, f1, 0.5],
+[5.6, f1, 6.45, [-1.2, 5, 0.12], 1.9], [6.45, [-1.2, 5, 0.12], 6.95, n1, 0.7],
+[6.95, n1, 7.6, [3.8, 20.6, 0.12], 1.4], [7.6, [3.8, 20.6, 0.12], 8.05, [5.4, 28.5, 1.2], 0.9]
+];
+const ball = (t) => { for (const [a, p, b, q, h] of B) if (t >= a && t < b) { const s = (t - a) / (b - a); return [p[0] + (q[0] - p[0]) * s, p[1] + (q[1] - p[1]) * s, p[2] + (q[2] - p[2]) * s + 4 * h * s * (1 - s)]; } return null; };
+const ease = (s) => s * s * (3 - 2 * s);
+const sample = (track, t) => {
+let i = 0; while (i < track.length - 2 && t >= track[i + 1][0]) i++;
+const a = track[i], b = track[i + 1], s = Math.min(1, Math.max(0, (t - a[0]) / (b[0] - a[0])));
+const fast = b[1] === 'serve' || b[1] === 'fhHit', e = fast ? s * s : ease(s);
+const pose = P[a[1]].map((v, j) => v + (P[b[1]][j] - v) * e);
+return { pose, x: a[2] + (b[2] - a[2]) * ease(s), v: (b[2] - a[2]) / (b[0] - a[0]) * 6 * s * (1 - s) };
+};
+const joint = (ax, ay, bx, by, l, dir) => { const dx = bx - ax, dy = by - ay, d = Math.min(Math.hypot(dx, dy) || 0.01, 2 * l - 0.01), h = Math.sqrt(l * l - d * d / 4), n = Math.hypot(dx, dy) || 0.01; return [(ax + bx) / 2 + dir * h * -dy / n, (ay + by) / 2 + dir * h * dx / n]; };
+const r = (n) => Math.round(n * 10) / 10;
+const line = (...p) => 'M' + p.map((q) => r(q[0]) + ' ' + r(q[1])).join('L');
+const mix = (a, b, s) => [a[0] + (b[0] - a[0]) * s, a[1] + (b[1] - a[1]) * s];
+const player = (set, id, track, t, y, flip) => {
+const o = sample(track, t), p = o.pose.slice(), run = Math.min(1, Math.abs(o.v) / 2.2), bob = Math.sin(t * 7) * 0.7 * (1 - run);
+if (run > 0.05) { const ph = t * 15, w = 15; [[4, 0], [6, Math.PI]].forEach(([j, off]) => { p[j] += run * (Math.cos(ph + off) * w - p[j] * 0.55); p[j + 1] += run * -Math.max(0, Math.sin(ph + off)) * 11; }); const lean = (flip ? -1 : 1) * Math.sign(o.v) * run * 4, pump = Math.sin(ph) * 4 * run; [2, 8, 11, 13, 15].forEach((j) => { p[j] += lean; }); p[12] += pump; p[16] += pump * 0.5; p[1] += run * 2 * Math.sin(ph * 2); }
+[1, 3, 9, 12, 14, 16].forEach((j) => { p[j] += bob; });
+const s = size(y), [X, Y] = proj(o.x, y, 0);
+set(id, 'transform', 'translate(' + r(X) + ' ' + r(Y) + ') scale(' + (flip ? -1 : 1) * Math.round(s * 1000) / 1000 + ' ' + Math.round(s * 1000) / 1000 + ')');
+const hl = [p[0] - 5, p[1]], hr = [p[0] + 5, p[1]], fl = [p[4], p[5] - 3], fr = [p[6], p[7] - 3], kl = joint(...hl, ...fl, 22, 1), kr = joint(...hr, ...fr, 22, -1);
+[['L', hl, kl, fl, -1], ['R', hr, kr, fr, 1]].forEach(([k, h, n, f, d]) => { set(id + '-leg' + k, 'd', line(h, n, f)); set(id + '-short' + k, 'd', line(h, mix(h, n, 0.72))); set(id + '-sock' + k, 'd', line(mix(n, f, 0.66), f)); set(id + '-shoe' + k, 'd', line([f[0] - d, f[1] + 1.5], [f[0] + d * 4, f[1] + 1.5])); });
+const sl = [p[2] - 10, p[3]], sr = [p[2] + 10, p[3]], gR = [p[8], p[9]], gL = [p[11], p[12]], er = [p[13], p[14]], el = [p[15], p[16]];
+const across = !flip && gR[0] < p[2] + 12 && gR[1] > p[3] - 10;
+set(id + '-armL', 'd', line(sl, el, gL)); set(id + '-sleeveL', 'd', line(sl, mix(sl, el, 0.66)));
+set(id + '-front', 'opacity', across ? 0 : 1); set(id + '-back', 'opacity', across ? 1 : 0);
+['', '2'].forEach((c) => {
+set(id + '-armR' + c, 'd', line(sr, er, gR)); set(id + '-sleeveR' + c, 'd', line(sr, mix(sr, er, 0.66)));
+set(id + '-band' + c, 'd', line(mix(er, gR, 0.62), mix(er, gR, 0.8)));
+set(id + '-racket' + c, 'transform', 'translate(' + r(gR[0]) + ' ' + r(gR[1]) + ') rotate(' + r(p[10]) + ')');
+});
+set(id + '-body', 'd', line(sl, sr, [p[0] + 6.5, p[1] - 3], [p[0] - 6.5, p[1] - 3]) + 'Z');
+set(id + '-head', 'transform', 'translate(' + r(p[2]) + ' ' + r(p[3]) + ')');
+set(id + '-shadow', 'transform', 'translate(' + r(X) + ' ' + r(Y) + ') scale(' + Math.round(s * 1000) / 1000 + ')');
+};
+const frame = (set, t) => {
+player(set, 'far', FAR, t, FY, true); player(set, 'near', NEAR, t, NY, false);
+const b = ball(t), back = b && b[1] > NET;
+['ballFar', 'ballNear'].forEach((k, i) => { const on = b && (i === 0) === !!back; set(k, 'opacity', on ? 1 : 0); if (on) { const [x, y, z] = proj(...b); set(k, 'transform', 'translate(' + r(x) + ' ' + r(y) + ') scale(' + Math.round(z / 39 * 1000) / 1000 + ') rotate(' + Math.round(t * 400 % 360) + ')'); } });
+set('ballShadow', 'opacity', b && b[1] < 26 ? 0.35 : 0);
+if (b) { const [x, y, k] = proj(b[0], b[1], 0); set('ballShadow', 'transform', 'translate(' + r(x) + ' ' + r(y) + ') scale(' + Math.round(k / 39 * 1000) / 1000 + ')'); }
+for (let i = 1; i <= 9; i++) { const q = b && ball(t - i * 0.028); const far = q && q[1] > NET; ['tf', 'tn'].forEach((k, j) => { const on = q && (j === 0) === !!far; set(k + i, 'opacity', on ? Math.round((0.6 - i * 0.06) * 100) / 100 : 0); if (on) { const [x, y, z] = proj(...q); set(k + i, 'cx', r(x)); set(k + i, 'cy', r(y)); set(k + i, 'r', r(z * (0.115 - i * 0.008))); } }); }
+};
+const caption = (t) => t < 1.98 ? 0 : t < 3.5 ? 1 : t < 5.2 ? 2 : t < 7.6 ? 3 : t < 9.9 ? 4 : 0;
+return { frame, caption, LEN, proj, ball };
+})();
+var court = document.getElementById('court'), parts = {}, button = document.getElementById('rally');
+var text = document.getElementById('rally-text'), dot = document.getElementById('rally-dot');
+var captions = [['First serve', '#FFFFFF'], ['First serve failed', '#FF9C86'], ['Retrying', '#FFFFFF'], ['Retry is in', '#D4E33A'], ['Point won', '#D4E33A']];
+var clock = 0, last = 0, raf = 0, shown = -1, playing = false, offscreen = false;
+court.querySelectorAll('[data-k]').forEach(function (e) { parts[e.getAttribute('data-k')] = e; });
+function draw() {
+tennis.frame(function (k, a, v) { if (parts[k]) parts[k].setAttribute(a, v); }, clock);
+var c = tennis.caption(clock);
+if (c !== shown) { shown = c; text.textContent = captions[c][0]; dot.style.background = captions[c][1]; }
 }
-function measureDots(){
- if(reduce)return;
- var oy=docY(people[0])+10,ty=docY(icons[0])+28;
- s0=oy-innerHeight*.5;s1=ty-innerHeight*.75;
- pts=seven.map(function(d,i){var o=d.getBoundingClientRect(),t=icons[i%4].getBoundingClientRect();return{ox:o.left+o.width/2,tx:t.left+t.width/2}});
+function tick(now) {
+var dt = last ? Math.min(0.05, (now - last) / 1000) : 0;
+last = now;
+if (!offscreen) { clock = (clock + dt) % tennis.LEN; draw(); }
+raf = requestAnimationFrame(tick);
 }
-function ease(t){return t*t*(3-2*t)}
-function drift(){
- if(reduce||!pts.length)return;
- var p=s1>s0?clamp((scrollY-s0)/(s1-s0),0,1):1,vh=innerHeight,W=document.documentElement.clientWidth;
- var wr=document.querySelector('.wrap').getBoundingClientRect().right,lane=Math.min(W-9,wr+22);
- floaters.forEach(function(f,i){
-  var a=pts[i];
-  if(p<=0||p>=1){f.style.display='none';return}
-  f.style.display='block';
-  var x=p<.22?a.ox+(lane-a.ox)*ease(p/.22):p>.8?lane+(a.tx-lane)*ease((p-.8)/.2):lane;
-  x+=Math.sin(p*9+i)*(p>.22&&p<.8?(W<=640?3:7):0);
-  var y=vh*(.5+.25*p)+Math.sin(p*Math.PI)*(i-3)*(W<=640?16:30);
-  f.style.transform='translate('+x+'px,'+y+'px)';
- });
- seven.forEach(function(d){d.classList.toggle('left',p>0)});
- offList.classList.toggle('landed',p>=1);
+function play(on) {
+cancelAnimationFrame(raf);
+playing = on; last = 0;
+button.textContent = on ? 'Pause' : 'Play';
+button.setAttribute('aria-label', button.textContent + ' the tennis animation');
+if (on) raf = requestAnimationFrame(tick); else draw();
 }
-
-var raf=0;
-function tick(){
- raf=0;var t=target();
- if(reduce){cur=t}else{cur+=(t-cur)*.16;if(Math.abs(t-cur)<.6)cur=t}
- paint(cur);drift();
- if(cur!==t&&!raf)raf=requestAnimationFrame(tick);
-}
-function ask(){if(!raf)raf=requestAnimationFrame(tick)}
-addEventListener('scroll',ask,{passive:true});
-var resizeT;function relayout(){clearTimeout(resizeT);resizeT=setTimeout(function(){layout();ask()},80)}
-addEventListener('resize',relayout);
-btn.addEventListener('click',ask);
-layout();ask();
-if(document.fonts&&document.fonts.ready)document.fonts.ready.then(relayout);
-addEventListener('load',relayout);
+button.addEventListener('click', function () { play(!playing); });
+if (window.IntersectionObserver) new IntersectionObserver(function (e) { offscreen = !e[e.length - 1].isIntersecting; }).observe(court);
+var still = window.matchMedia('(prefers-reduced-motion: reduce)');
+if (still.matches) clock = 6.95;
+if (still.addEventListener) still.addEventListener('change', function () { play(!still.matches); });
+play(!still.matches);
 })();
 </script>
 </body>
